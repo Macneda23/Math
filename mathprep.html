@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MathPrep" />
+  <meta name="theme-color" content="#c84b00" />
+  <title>MathPrep Classic — High School & College Mental Math Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Classic iPhone Skeuomorphic Inspired Warm Orange & Amber Design System */
+    :root {
+      --ios-orange-top: #f2741f;
+      --ios-orange-bottom: #b83d00;
+      --ios-pinstripe: #e7ddd3;
+      --ios-card-border: #cbbba9;
+      --ios-gloss: rgba(255, 255, 255, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      min-height: -webkit-fill-available;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background-color: #1e1610;
+    }
+
+    /* Classic iOS Warm Cream Pinstripe Group Table Background */
+    .ios-pinstripe-bg {
+      background-color: #f3ece4;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.48) 0px,
+        rgba(255, 255, 255, 0.48) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+    }
+
+    /* Classic Glossy Burnt-Orange Navigation Bar with iOS Safe Area Top Inset */
+    .ios-navbar {
+      background: linear-gradient(180deg, #f37d2b 0%, #db5807 50%, #c84b00 51%, #a83c00 100%);
+      border-bottom: 1px solid #782800;
+      box-shadow: 0 2px 6px rgba(60, 22, 0, 0.32), inset 0 1px 0 rgba(255, 232, 204, 0.55);
+      padding-top: max(8px, env(safe-area-inset-top, 8px));
+    }
+
+    /* Classic Glossy Dark Espresso Tab Bar with iOS Safe Area Bottom Inset */
+    .ios-tabbar {
+      background: linear-gradient(180deg, #33271f 0%, #1f1712 50%, #120d0a 51%, #080504 100%);
+      border-top: 1px solid #4f3c30;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.38);
+      padding-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+    }
+
+    .ios-safe-bottom {
+      padding-bottom: max(6px, env(safe-area-inset-bottom, 6px));
+    }
+
+    .ios-tab-active {
+      background: linear-gradient(180deg, rgba(255, 149, 46, 0.38) 0%, rgba(255, 122, 0, 0.24) 55%, rgba(200, 75, 0, 0.18) 100%);
+      border: 1px solid rgba(255, 158, 64, 0.6);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 0 10px rgba(255, 122, 0, 0.28);
+      border-radius: 10px;
+      color: #ffbe7a;
+    }
+
+    /* Classic Grouped Inset Card */
+    .ios-card {
+      background: #ffffff;
+      border: 1px solid #d5c7b8;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(60, 30, 5, 0.08), inset 0 1px 0 #ffffff;
+    }
+
+    /* Glossy 3D Warm Orange Action Buttons */
+    .ios-btn-primary {
+      background: linear-gradient(180deg, #ff9933 0%, #ff7a00 50%, #e65c00 51%, #ee6600 100%);
+      border: 1px solid #a83c00;
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(80, 25, 0, 0.5);
+      box-shadow: 0 3px 6px rgba(180, 70, 0, 0.28), inset 0 1px 0 rgba(255, 240, 215, 0.6);
+      transition: transform 0.08s ease, filter 0.1s ease;
+    }
+    .ios-btn-primary:active {
+      transform: scale(0.98);
+      filter: brightness(0.92);
+    }
+
+    .ios-btn-deep-orange {
+      background: linear-gradient(180deg, #f2741f 0%, #d95300 50%, #c04300 51%, #cc4a00 100%);
+      border: 1px solid #8a2c00;
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(60, 15, 0, 0.55);
+      box-shadow: 0 4px 10px rgba(192, 67, 0, 0.35), inset 0 1px 0 rgba(255, 232, 200, 0.55);
+      transition: transform 0.08s ease, filter 0.1s ease;
+    }
+    .ios-btn-deep-orange:active {
+      transform: scale(0.98);
+      filter: brightness(0.92);
+    }
+
+    .ios-btn-amber {
+      background: linear-gradient(180deg, #fbb93c 0%, #e68a00 50%, #cc7400 51%, #d97e00 100%);
+      border: 1px solid #8f4f00;
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(70, 35, 0, 0.5);
+      box-shadow: 0 3px 6px rgba(180, 100, 0, 0.28), inset 0 1px 0 rgba(255, 245, 210, 0.6);
+      transition: transform 0.08s ease, filter 0.1s ease;
+    }
+    .ios-btn-amber:active {
+      transform: scale(0.98);
+      filter: brightness(0.92);
+    }
+
+    .ios-btn-silver {
+      background: linear-gradient(180deg, #fffdfb 0%, #f2eae1 50%, #e4d9cd 51%, #ece3d9 100%);
+      border: 1px solid #c2b2a1;
+      color: #1e1b18;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 1px 3px rgba(60, 30, 5, 0.12), inset 0 1px 0 #ffffff;
+      transition: transform 0.08s ease, background 0.1s ease;
+    }
+    .ios-btn-silver:active {
+      transform: scale(0.97);
+      background: linear-gradient(180deg, #e2d6c9 0%, #f0e7de 100%);
+    }
+
+    /* Classic Segmented Control */
+    .ios-segment-group {
+      background: #dfd3c6;
+      border: 1px solid #bfa994;
+      border-radius: 10px;
+      padding: 2px;
+      box-shadow: inset 0 1px 3px rgba(60, 30, 5, 0.18);
+    }
+    .ios-segment-btn {
+      border-radius: 8px;
+      color: #4a3c31;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .ios-segment-btn.active {
+      background: linear-gradient(180deg, #ffffff 0%, #fff4e8 100%);
+      color: #c84b00;
+      box-shadow: 0 1px 3px rgba(90, 40, 0, 0.24), inset 0 1px 0 #ffffff;
+    }
+    .ios-segment-btn.locked {
+      color: #7c6b5d;
+      background: rgba(214, 199, 184, 0.45);
+      opacity: 0.78;
+    }
+
+    /* Tactile iPhone Keypad Button */
+    .numpad-key {
+      background: linear-gradient(180deg, #ffffff 0%, #faf5ef 52%, #efe6dc 53%, #f6efe7 100%);
+      border: 1px solid #bda996;
+      border-bottom-width: 2px;
+      border-radius: 11px;
+      box-shadow: 0 2px 3px rgba(60, 30, 5, 0.16), inset 0 1px 0 #ffffff;
+      color: #1e1b18;
+      touch-action: manipulation;
+      will-change: transform;
+      transition: transform 0.04s ease, background 0.04s ease;
+    }
+    .numpad-key:active, .numpad-key.pressed {
+      transform: translateY(1px);
+      background: linear-gradient(180deg, #ff9933 0%, #e65c00 100%);
+      color: #ffffff;
+      border-color: #a83c00;
+    }
+
+    .numpad-key-fn {
+      background: linear-gradient(180deg, #e5d8ca 0%, #d1c0ae 52%, #c3b09c 53%, #cfc0ae 100%);
+      border: 1px solid #9c8672;
+      border-bottom-width: 2px;
+      border-radius: 11px;
+      box-shadow: 0 2px 3px rgba(60, 30, 5, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      color: #2b2119;
+      touch-action: manipulation;
+      will-change: transform;
+      transition: transform 0.04s ease, background 0.04s ease;
+    }
+    .numpad-key-fn:active, .numpad-key-fn.pressed {
+      transform: translateY(1px);
+      background: linear-gradient(180deg, #a68c74 0%, #8c725a 100%);
+      color: #ffffff;
+    }
+
+    /* Glossy Metallic Badges ("Batches") */
+    .badge-bronze {
+      background: radial-gradient(circle at 30% 25%, #f5c396 0%, #cd7f32 48%, #8c4d14 90%, #6b380b 100%);
+      border: 2px solid #f7d5b5;
+      box-shadow: 0 4px 12px rgba(140, 77, 20, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    }
+    .badge-silver {
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #dcd6d0 45%, #999087 90%, #6e665f 100%);
+      border: 2px solid #ffffff;
+      box-shadow: 0 5px 15px rgba(90, 80, 70, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.85);
+    }
+    .badge-gold {
+      background: radial-gradient(circle at 30% 25%, #fff6b3 0%, #ffd026 45%, #d49400 88%, #9e6b00 100%);
+      border: 3px solid #fff8cc;
+      box-shadow: 0 8px 25px rgba(255, 196, 0, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.9);
+    }
+    .badge-platinum {
+      background: radial-gradient(circle at 30% 25%, #ffe6cc 0%, #ff851b 45%, #c84b00 88%, #802b00 100%);
+      border: 2px solid #ffd9b3;
+      box-shadow: 0 4px 12px rgba(200, 75, 0, 0.48), inset 0 2px 5px rgba(255, 255, 255, 0.85);
+    }
+    .badge-lightning {
+      background: radial-gradient(circle at 30% 25%, #fff0b3 0%, #ffaa00 45%, #d95300 88%, #8a2c00 100%);
+      border: 2px solid #ffe699;
+      box-shadow: 0 4px 12px rgba(217, 83, 0, 0.48), inset 0 2px 5px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Animations */
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeWrong 0.34s ease-in-out;
+    }
+
+    @keyframes popCorrect {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popCorrect 0.24s ease-out;
+    }
+
+    @keyframes slideUpModal {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-modal {
+      animation: slideUpModal 0.22s ease-out;
+    }
+
+    @keyframes celebrationPop {
+      0% { transform: scale(0.35) rotate(-8deg); opacity: 0; }
+      60% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      80% { transform: scale(0.97) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-celebration-pop {
+      animation: celebrationPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseGlowGold {
+      0%, 100% { box-shadow: 0 0 24px rgba(255, 200, 0, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.9); }
+      50% { box-shadow: 0 0 46px rgba(255, 215, 0, 0.95), inset 0 3px 8px rgba(255, 255, 255, 1); }
+    }
+    .glow-gold-pulse {
+      animation: pulseGlowGold 1.6s infinite ease-in-out;
+    }
+
+    /* Custom subtle scrollbar */
+    .ios-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .ios-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .ios-scroll::-webkit-scrollbar-thumb {
+      background: rgba(168, 120, 80, 0.38);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center">
+
+  <!-- Full-Screen Responsive Classic iOS App Shell -->
+  <div id="app-shell" class="relative w-full h-full max-w-2xl md:my-3 md:h-[calc(100dvh-24px)] md:rounded-[34px] md:border-[8px] md:border-[#33261d] md:shadow-[0_24px_60px_rgba(0,0,0,0.68)] overflow-hidden flex flex-col ios-pinstripe-bg">
+
+    <!-- iPhone Downloaded-File Preview Banner (Shows when opened from Files / Mail / In-App WebView on iOS) -->
+    <div id="ios-file-opener-banner" class="hidden bg-amber-950 text-amber-50 px-3 py-2 text-[11px] font-semibold flex items-center justify-between gap-2 border-b border-orange-500/40 z-30 shrink-0">
+      <div class="leading-snug">
+        <span class="font-extrabold text-amber-300">iPhone Tip:</span> If viewing a downloaded <code class="bg-black/40 px-1 rounded">.html</code> file, save it to <strong>Files</strong>, tap it, and choose <strong>Share (□↑) → Open in Safari</strong> for best layout & saving.
+      </div>
+      <button type="button" onclick="dismissFileOpenerBanner()" class="px-2 py-1 rounded bg-orange-600 text-white text-[10px] font-extrabold shrink-0">Got it</button>
+    </div>
+
+    <!-- ==================== FIRST-RUN ONBOARDING SCREEN ==================== -->
+    <section id="view-onboarding" class="hidden absolute inset-0 z-50 ios-pinstripe-bg flex flex-col overflow-y-auto ios-scroll">
+      <div class="ios-navbar px-4 py-3 text-center text-white shrink-0">
+        <h1 class="text-lg sm:text-xl font-black tracking-tight drop-shadow-[0_-1px_0_rgba(60,15,0,0.6)]">MathPrep Classic</h1>
+        <p class="text-[11px] font-semibold text-orange-100">High School & College Mental Math Trainer</p>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-center p-4 sm:p-6 max-w-md mx-auto w-full space-y-4">
+        <div class="ios-card p-5 space-y-4 shadow-xl border-2 border-orange-300/80">
+          <div class="text-center space-y-1">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-b from-orange-400 to-orange-700 text-white flex items-center justify-center text-3xl shadow-md border border-orange-300">
+              🎓
+            </div>
+            <h2 class="text-xl font-black text-stone-900 pt-1">Create Student Profile</h2>
+            <p class="text-xs text-stone-600 font-medium">
+              Set up your personal profile to automatically save your Endurance Ladder unlocks, batches, and daily practice minutes on this device.
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="onboard-profile-name" class="block text-xs font-extrabold uppercase tracking-wider text-stone-600">Your Name</label>
+            <input id="onboard-profile-name" type="text" maxlength="18" placeholder="Enter your name..." class="w-full px-3.5 py-3 rounded-xl border-2 border-orange-200 bg-orange-50/40 text-base font-extrabold text-stone-900 focus:outline-none focus:border-orange-500 focus:bg-white" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-600">Pick Your Avatar</label>
+            <div id="onboard-avatar-picker" class="grid grid-cols-6 gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <button type="button" onclick="completeOnboarding()" class="w-full py-3.5 rounded-2xl ios-btn-deep-orange font-extrabold text-base tracking-tight shadow-lg cursor-pointer">
+            Start Training →
+          </button>
+
+          <div class="pt-2 border-t border-stone-200/80 flex items-center justify-between text-[11px] text-stone-500 font-semibold">
+            <span>Moving from another device?</span>
+            <button type="button" onclick="triggerImportBackup()" class="text-orange-700 font-extrabold hover:underline">Restore .json</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Classic Glossy Warm-Orange iOS Navigation Header -->
+    <header class="ios-navbar shrink-0 px-3 sm:px-4 pb-2 flex items-center justify-between text-white z-20">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btn-switch-profile" onclick="openProfileModal()" class="flex items-center gap-1.5 bg-black/25 hover:bg-black/35 active:bg-black/45 border border-orange-200/35 rounded-full pl-1.5 pr-2.5 py-1 transition shadow-inner max-w-[155px] sm:max-w-[205px]" title="Switch, Create, or Backup Profile">
+          <span id="header-avatar" class="text-base leading-none">🎓</span>
+          <span id="header-username" class="text-xs sm:text-sm font-bold truncate tracking-tight">Student</span>
+          <svg class="w-3 h-3 opacity-85 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+      <div class="text-center pointer-events-none">
+        <h1 id="header-title" class="text-base sm:text-lg font-extrabold tracking-tight drop-shadow-[0_-1px_0_rgba(60,15,0,0.6)]">MathPrep Classic</h1>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- Today's Active Minutes Pill -->
+        <div id="header-minutes-pill" class="flex items-center gap-1 bg-black/25 border border-orange-200/35 rounded-full px-2 py-0.5 text-[11px] sm:text-xs font-extrabold text-orange-50" title="Active Study Time Today">
+          <span>⏱️</span>
+          <span id="header-minutes-count">0m</span>
+        </div>
+        <!-- Fullscreen Toggle Button -->
+        <button id="btn-fullscreen-toggle" onclick="toggleFullScreen()" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/35 border border-orange-200/35 flex items-center justify-center text-white transition" title="Toggle Full Screen">
+          <span id="fullscreen-icon" class="text-sm font-bold">⛶</span>
+        </button>
+        <!-- Sound Toggle -->
+        <button id="btn-sound-toggle" onclick="toggleSound()" class="w-8 h-8 rounded-full bg-black/25 hover:bg-black/35 border border-orange-200/35 flex items-center justify-center text-white transition" title="Toggle Tactile Sound Effects">
+          <span id="sound-icon" class="text-sm">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Classic iOS Toast Banner -->
+    <div id="ios-toast" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm bg-stone-900/95 text-white border border-orange-400/40 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold animate-modal">
+      <span id="ios-toast-icon" class="text-base shrink-0">🔒</span>
+      <span id="ios-toast-text" class="leading-snug">Locked tier</span>
+    </div>
+
+    <!-- Hidden File Input for JSON Backup Restore -->
+    <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)" />
+
+    <!-- MAIN CONTENT VIEWS CONTAINER -->
+    <main class="flex-1 relative overflow-hidden flex flex-col">
+
+      <!-- ==================== VIEW 1: TRAIN (CUSTOMIZER & ENDURANCE LADDER) ==================== -->
+      <section id="view-train" class="flex-1 overflow-y-auto ios-scroll p-3 sm:p-4 space-y-3.5 pb-6">
+        
+        <!-- Quick Status Banner -->
+        <div class="ios-card p-3 flex items-center justify-between bg-gradient-to-r from-white via-orange-50/40 to-amber-50/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-orange-500 to-orange-700 text-white flex items-center justify-center text-xl shadow-md border border-orange-400 shrink-0">
+              ⚡
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-orange-700/80">College Prep Fluency</div>
+              <div class="text-sm sm:text-base font-extrabold text-stone-900 truncate" id="train-welcome-msg">Ready to sharpen your speed?</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0 pl-2">
+            <div class="text-[10px] font-extrabold text-stone-400 uppercase">Global A+ Streak</div>
+            <div class="text-base sm:text-lg font-black text-orange-600 flex items-center justify-end gap-1">
+              <span>🔥</span><span id="train-streak-val">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operation Mode Selector -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]">1. Select Drill Mode</span>
+            <span class="text-[11px] font-semibold text-stone-500">Tap to choose</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="mode-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Dynamic Difficulty & Pace Customizer Card -->
+        <div class="ios-card p-3.5 space-y-2.5" id="customizer-card">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700">2. Difficulty & Pace</span>
+            <span id="range-badge-label" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">Very Easy</span>
+          </div>
+
+          <!-- Unified 4-Option Difficulty Selector -->
+          <div id="ctrl-difficulty" class="space-y-2">
+            <div class="ios-segment-group grid grid-cols-4 gap-1" id="difficulty-segments">
+              <button type="button" onclick="handleDifficultyClick('very_easy')" data-val="very_easy" class="ios-segment-btn active py-2 text-[11px] sm:text-xs flex items-center justify-center gap-1">Very Easy</button>
+              <button type="button" onclick="handleDifficultyClick('easy')" data-val="easy" class="ios-segment-btn locked py-2 text-[11px] sm:text-xs flex items-center justify-center gap-1">🔒 Easy</button>
+              <button type="button" onclick="handleDifficultyClick('high_school')" data-val="high_school" class="ios-segment-btn locked py-2 text-[11px] sm:text-xs flex items-center justify-center gap-1">🔒 High School</button>
+              <button type="button" onclick="handleDifficultyClick('college')" data-val="college" class="ios-segment-btn locked py-2 text-[11px] sm:text-xs flex items-center justify-center gap-1">🔒 College</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+              <p id="difficulty-desc" class="text-[11px] text-stone-500 font-medium">
+                Warmup fundamentals: tables 2–6, sums/deductions (2–15), and squares 2²–8².
+              </p>
+              <span id="lightning-target-pill" class="text-[11px] font-extrabold text-amber-800 bg-amber-100/90 border border-amber-300 px-2 py-0.5 rounded-full shrink-0">
+                ⚡ Lightning Pace: ≤ 2.5s/q
+              </span>
+            </div>
+          </div>
+
+          <!-- Mixed Gauntlet Sub-controls -->
+          <div id="ctrl-mixed" class="hidden space-y-2 pt-1 border-t border-orange-100">
+            <div class="text-xs font-bold text-stone-700">Included Operations in Gauntlet</div>
+            <div class="flex flex-wrap gap-1.5" id="mixed-toggles">
+              <!-- Toggles generated by JS -->
+            </div>
+          </div>
+
+          <!-- Weak Spots Sub-controls -->
+          <div id="ctrl-weak" class="hidden space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-700">Tracked Weak Equations</span>
+              <span id="weak-count-pill" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">0 Saved</span>
+            </div>
+            <p class="text-[11px] text-stone-500 font-medium">
+              Automatically drills equations you missed or took over your pace target to solve. Remaining slots fill evenly from your selected difficulty.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5-Step Endurance Ladder (10 -> 20 -> 30 -> 40 -> 50 Qs -> Next Difficulty) -->
+        <div class="ios-card p-3.5 space-y-3" id="ladder-card">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700">3. Endurance Ladder</span>
+            <span id="ladder-rule-pill" class="text-[11px] font-extrabold text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-full">
+              3 Consecutive A or A+
+            </span>
+          </div>
+
+          <!-- 5-Step Visual Rungs Track -->
+          <div id="ladder-visual-track" class="grid grid-cols-5 gap-1.5">
+            <!-- Populated via JS: 10, 20, 30, 40, 50 -->
+          </div>
+
+          <!-- Active Rung Progress Bar / Rolling 5-Slot Window -->
+          <div id="ladder-progress-box" class="bg-orange-50/70 border border-orange-200/80 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-extrabold gap-2">
+              <span id="ladder-progress-label" class="text-stone-800">Unlock 20 Qs: Get 3 Consecutive A or A+ (≥93%)</span>
+              <span id="ladder-progress-fraction" class="text-orange-700 tabular-nums shrink-0">0 / 3</span>
+            </div>
+            <!-- 3-Step Streak Bar for 10-40 Qs -->
+            <div id="ladder-progress-bar-wrap" class="w-full h-2.5 bg-orange-200/70 rounded-full overflow-hidden shadow-inner">
+              <div id="ladder-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-orange-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <!-- 5-Slot Rolling Window Visual Tracker for 50 Qs -->
+            <div id="ladder-rolling-window" class="hidden grid grid-cols-5 gap-1.5 pt-0.5">
+              <!-- Populated via JS: 5 rolling attempt slots -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Launch CTA -->
+        <button type="button" id="btn-start-test" onclick="startNewTest()" class="w-full py-3.5 rounded-2xl ios-btn-deep-orange font-extrabold text-base sm:text-lg tracking-tight flex items-center justify-center gap-2 cursor-pointer">
+          <span id="btn-start-label">Start 10-Question Test</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+
+      </section>
+
+      <!-- ==================== VIEW 2: ACTIVE TEST ARENA ==================== -->
+      <section id="view-test" class="hidden flex-1 flex flex-col justify-between p-3 sm:p-4 overflow-hidden ios-safe-bottom">
+        
+        <!-- Top Telemetry Strip -->
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <button onclick="confirmQuitTest()" class="ios-btn-silver px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">
+            <span>✕</span> Quit
+          </button>
+
+          <!-- Progress Bar & Counter -->
+          <div class="flex-1 max-w-[220px] sm:max-w-xs">
+            <div class="flex justify-between text-[11px] font-extrabold text-stone-700 mb-1 px-0.5">
+              <span id="test-progress-text">Question 1 / 10</span>
+              <span id="test-accuracy-live" class="text-orange-700">100%</span>
+            </div>
+            <div class="w-full h-2.5 bg-orange-200/80 rounded-full overflow-hidden border border-orange-300/80 shadow-inner">
+              <div id="test-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-orange-600 transition-all duration-200" style="width: 5%"></div>
+            </div>
+          </div>
+
+          <!-- Stopwatch Pace Telemetry -->
+          <div class="ios-card px-2.5 py-1 text-right shrink-0">
+            <div id="test-timer-display" class="text-xs sm:text-sm font-black tabular-nums text-stone-900">00:00.0</div>
+            <div id="test-pace-display" class="text-[10px] font-bold text-stone-500 tabular-nums">Avg: 0.0s/q</div>
+          </div>
+        </div>
+
+        <!-- Flashcard Display -->
+        <div class="my-auto py-2 flex flex-col items-center justify-center shrink-0">
+          <div id="flashcard-box" class="ios-card w-full py-5 sm:py-7 px-4 flex flex-col items-center justify-center relative overflow-hidden transition-colors duration-150 border-2 border-orange-200/80">
+            <!-- Subtle Gloss Highlight -->
+            <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-orange-50/70 to-transparent pointer-events-none"></div>
+            
+            <div id="question-tag" class="text-[11px] font-extrabold uppercase tracking-widest text-orange-700/75 mb-1 z-10">MULTIPLICATION</div>
+            
+            <div id="question-text" class="text-4xl sm:text-5xl font-black text-stone-900 tracking-tight tabular-nums z-10 my-1">
+              14 × 13
+            </div>
+
+            <!-- Answer Input Readout Slot -->
+            <div class="mt-2.5 h-12 sm:h-14 min-w-[140px] px-5 rounded-xl bg-orange-50/60 border-2 border-orange-300 shadow-inner flex items-center justify-center z-10" id="answer-slot">
+              <span id="answer-input-display" class="text-3xl sm:text-4xl font-black text-orange-700 tracking-wider tabular-nums"></span>
+              <span id="answer-cursor" class="w-0.5 h-7 bg-orange-600 animate-pulse ml-0.5"></span>
+            </div>
+
+            <!-- Instant Feedback Banner -->
+            <div id="feedback-pill" class="h-5 mt-1.5 text-xs font-extrabold tracking-wide z-10 opacity-0 transition-opacity">
+              &nbsp;
+            </div>
+          </div>
+        </div>
+
+        <!-- Classic iPhone Tactile Numpad -->
+        <div class="shrink-0 space-y-2 pb-1">
+          <div class="grid grid-cols-3 gap-2" id="numpad-grid">
+            <button type="button" data-digit="1" data-key="1" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">1</button>
+            <button type="button" data-digit="2" data-key="2" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">2</button>
+            <button type="button" data-digit="3" data-key="3" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">3</button>
+            <button type="button" data-digit="4" data-key="4" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">4</button>
+            <button type="button" data-digit="5" data-key="5" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">5</button>
+            <button type="button" data-digit="6" data-key="6" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">6</button>
+            <button type="button" data-digit="7" data-key="7" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">7</button>
+            <button type="button" data-digit="8" data-key="8" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">8</button>
+            <button type="button" data-digit="9" data-key="9" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">9</button>
+            <button type="button" data-fn="clear" data-key="Escape" class="numpad-key-fn py-3 sm:py-3.5 text-sm sm:text-base font-extrabold uppercase tracking-wider">Clear</button>
+            <button type="button" data-digit="0" data-key="0" class="numpad-key py-3 sm:py-3.5 text-2xl font-extrabold">0</button>
+            <button type="button" data-fn="backspace" data-key="Backspace" class="numpad-key-fn py-3 sm:py-3.5 text-xl font-extrabold flex items-center justify-center" aria-label="Backspace">⌫</button>
+          </div>
+          <div class="text-center text-[11px] font-semibold text-stone-500">
+            Auto-submits instantly when exact digits are entered • Keyboard supported
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 3: TEST RESULTS & GRADE REPORT ==================== -->
+      <section id="view-results" class="hidden flex-1 overflow-y-auto ios-scroll p-3 sm:p-4 space-y-3.5 pb-6">
+        
+        <!-- Grade & Earned Batch Hero Card -->
+        <div class="ios-card p-4 sm:p-5 text-center relative overflow-hidden">
+          <div class="text-xs font-extrabold uppercase tracking-widest text-stone-400">Official Test Report</div>
+          
+          <div class="my-3 flex items-center justify-center gap-5">
+            <!-- Letter Grade Emblem -->
+            <div id="result-grade-circle" class="w-24 h-24 rounded-3xl flex flex-col items-center justify-center shadow-lg border-2">
+              <span id="result-grade-letter" class="text-4xl sm:text-5xl font-black tracking-tighter leading-none">A+</span>
+              <span id="result-accuracy-pct" class="text-xs font-extrabold mt-1 opacity-90">100%</span>
+            </div>
+
+            <!-- Earned Batch Medal (if A- or higher) -->
+            <div id="result-batch-box" class="hidden flex flex-col items-center">
+              <div id="result-batch-medal" class="w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-md">
+                🥇
+              </div>
+              <span id="result-batch-title" class="text-xs font-extrabold text-stone-800 mt-1.5">Gold Batch!</span>
+            </div>
+          </div>
+
+          <h2 id="result-headline" class="text-lg sm:text-xl font-black text-stone-900">Outstanding Mastery!</h2>
+          <p id="result-subtext" class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+            You earned a Gold Batch and extended your A+ streak!
+          </p>
+
+          <!-- Bonus Streak / Ladder Unlock / Lightning Callouts -->
+          <div id="result-bonus-banners" class="mt-3 flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+
+        <!-- Telemetry Grid -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="ios-card p-2.5 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-stone-400">Score</div>
+            <div id="result-score-frac" class="text-base sm:text-lg font-black text-stone-900 mt-0.5">10 / 10</div>
+          </div>
+          <div class="ios-card p-2.5 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-stone-400">Total Time</div>
+            <div id="result-total-time" class="text-base sm:text-lg font-black text-stone-900 mt-0.5">18.2s</div>
+          </div>
+          <div class="ios-card p-2.5 text-center">
+            <div class="text-[10px] font-extrabold uppercase text-stone-400">Avg Pace</div>
+            <div id="result-avg-pace" class="text-base sm:text-lg font-black text-orange-700 mt-0.5">1.82s/q</div>
+            <div id="result-target-pace-sub" class="text-[9px] font-bold text-stone-400">Target: ≤1.5s/q</div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div id="result-actions" class="space-y-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Dedicated Missed Problems Review Card (Shown whenever >=1 question was missed) -->
+        <div id="result-missed-card" class="hidden ios-card p-3.5 space-y-2 border-2 border-rose-200 bg-rose-50/35">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-800">⚠️ Review Missed Problems</span>
+            <span id="result-missed-badge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">1 Missed</span>
+          </div>
+          <div id="result-missed-list" class="divide-y divide-rose-200/70 text-xs sm:text-sm">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Full Question Breakdown -->
+        <div id="result-review-card" class="ios-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Full Question Breakdown</span>
+            <span id="result-review-summary" class="text-xs font-bold text-stone-500">All clean!</span>
+          </div>
+          <div id="result-review-list" class="divide-y divide-orange-100 max-h-52 overflow-y-auto ios-scroll text-xs sm:text-sm">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 4: BADGES (TROPHY CASE) ==================== -->
+      <section id="view-badges" class="hidden flex-1 overflow-y-auto ios-scroll p-3 sm:p-4 space-y-3.5 pb-6">
+        
+        <!-- Profile Summary Header -->
+        <div class="ios-card p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div id="trophy-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-b from-orange-100 to-amber-200 border border-orange-300 flex items-center justify-center text-2xl shadow-inner">
+              🎓
+            </div>
+            <div>
+              <div id="trophy-username" class="text-base font-black text-stone-900">Student</div>
+              <div id="trophy-stats-line" class="text-xs font-semibold text-stone-500">0 Tests Completed • 0% Avg Accuracy</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] font-extrabold uppercase text-stone-400">Best Streak</div>
+            <div class="text-base font-black text-orange-600">🔥 <span id="trophy-best-streak">0</span></div>
+          </div>
+        </div>
+
+        <!-- Collectible Batches Shelf -->
+        <div>
+          <div class="px-1 mb-1.5 flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]">Collected Batches</span>
+            <span id="total-batches-count" class="text-xs font-bold text-stone-600">0 Total</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Gold Batch -->
+            <div class="ios-card p-3 flex items-center gap-3">
+              <div class="w-14 h-14 rounded-full badge-gold shrink-0 flex items-center justify-center text-2xl">🥇</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900 text-sm">Gold Batch</span>
+                  <span id="count-gold" class="text-lg font-black text-amber-600">0</span>
+                </div>
+                <p class="text-[11px] text-stone-500 font-medium leading-snug">Awarded for scoring an <strong>A+</strong> (97%–100% accuracy).</p>
+              </div>
+            </div>
+
+            <!-- Silver Batch -->
+            <div class="ios-card p-3 flex items-center gap-3">
+              <div class="w-14 h-14 rounded-full badge-silver shrink-0 flex items-center justify-center text-2xl">🥈</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900 text-sm">Silver Batch</span>
+                  <span id="count-silver" class="text-lg font-black text-stone-600">0</span>
+                </div>
+                <p class="text-[11px] text-stone-500 font-medium leading-snug">Awarded for scoring an <strong>A</strong> (93%–96% accuracy).</p>
+              </div>
+            </div>
+
+            <!-- Bronze Batch -->
+            <div class="ios-card p-3 flex items-center gap-3">
+              <div class="w-14 h-14 rounded-full badge-bronze shrink-0 flex items-center justify-center text-2xl">🥉</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900 text-sm">Bronze Batch</span>
+                  <span id="count-bronze" class="text-lg font-black text-amber-800">0</span>
+                </div>
+                <p class="text-[11px] text-stone-500 font-medium leading-snug">Awarded for scoring an <strong>A-</strong> (90%–92% accuracy).</p>
+              </div>
+            </div>
+
+            <!-- Consecutive A+ Flame Batch -->
+            <div class="ios-card p-3 flex items-center gap-3">
+              <div class="w-14 h-14 rounded-full badge-platinum shrink-0 flex items-center justify-center text-2xl">🔥</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900 text-sm">A+ Streak Batch</span>
+                  <span id="count-streak" class="text-lg font-black text-orange-600">0</span>
+                </div>
+                <p class="text-[11px] text-stone-500 font-medium leading-snug">Bonus batch for hitting <strong>2 or more A+ grades</strong> consecutively!</p>
+              </div>
+            </div>
+
+            <!-- SAT Lightning Batch -->
+            <div class="ios-card p-3 flex items-center gap-3 sm:col-span-2">
+              <div class="w-14 h-14 rounded-full badge-lightning shrink-0 flex items-center justify-center text-2xl">⚡</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-stone-900 text-sm">SAT Lightning Batch</span>
+                  <span id="count-lightning" class="text-lg font-black text-orange-700">0</span>
+                </div>
+                <p class="text-[11px] text-stone-500 font-medium leading-snug">Awarded for scoring <strong>A or A+</strong> while beating your difficulty's dynamic pace target!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tracked Weak Spots Card -->
+        <div class="ios-card p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Weak Spot Radar</span>
+              <p class="text-[11px] text-stone-500 font-medium">Equations missed or solved slower than your pace target</p>
+            </div>
+            <button type="button" onclick="launchWeakSpotsDirectly()" class="ios-btn-primary px-3 py-1.5 rounded-xl text-xs font-extrabold">
+              Drill Weak Spots
+            </button>
+          </div>
+          <div id="trophy-weak-list" class="flex flex-wrap gap-1.5 pt-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== VIEW 5: HISTORY & DAILY ACTIVITY ==================== -->
+      <section id="view-history" class="hidden flex-1 overflow-y-auto ios-scroll p-3 sm:p-4 space-y-3.5 pb-6">
+        
+        <!-- Daily Active Minutes Card -->
+        <div class="ios-card p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Daily Active Practice Log</span>
+              <p class="text-[11px] text-stone-500 font-medium">Tracks active on-screen focus time (pauses when idle)</p>
+            </div>
+            <span class="text-lg">⏱️</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-orange-50/70 border border-orange-200/80 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-stone-400">Today</div>
+              <div id="activity-today-mins" class="text-base sm:text-lg font-black text-orange-700 mt-0.5">0 min</div>
+            </div>
+            <div class="bg-orange-50/70 border border-orange-200/80 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-stone-400">7-Day Total</div>
+              <div id="activity-week-mins" class="text-base sm:text-lg font-black text-stone-900 mt-0.5">0 min</div>
+            </div>
+            <div class="bg-orange-50/70 border border-orange-200/80 rounded-xl p-2 text-center">
+              <div class="text-[10px] font-extrabold uppercase text-stone-400">Daily Avg</div>
+              <div id="activity-avg-mins" class="text-base sm:text-lg font-black text-amber-700 mt-0.5">0 min</div>
+            </div>
+          </div>
+
+          <!-- 7-Day Mini Bar Chart + Grouped Date Rows -->
+          <div id="activity-chart-bars" class="grid grid-cols-7 gap-1.5 items-end h-20 pt-2 px-1 bg-orange-50/40 rounded-xl border border-orange-100">
+            <!-- Populated via JS -->
+          </div>
+
+          <div id="activity-date-rows" class="divide-y divide-orange-100 max-h-36 overflow-y-auto ios-scroll text-xs">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1 pt-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700 drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]">Saved Test Sessions</span>
+          <button onclick="confirmClearHistory()" class="text-xs font-bold text-rose-700 hover:underline">Clear Log</button>
+        </div>
+
+        <div id="history-list" class="space-y-2.5">
+          <!-- Session cards populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Classic iOS Tab Bar -->
+    <nav id="bottom-tabbar" class="ios-tabbar shrink-0 py-1.5 px-4 grid grid-cols-3 gap-2 text-white z-20">
+      <button onclick="switchTab('train')" id="tab-train" class="ios-tab-active flex flex-col items-center justify-center py-1 transition">
+        <span class="text-lg leading-none">🎯</span>
+        <span class="text-[11px] font-bold mt-1 tracking-tight">Train</span>
+      </button>
+      <button onclick="switchTab('badges')" id="tab-badges" class="opacity-70 hover:opacity-100 flex flex-col items-center justify-center py-1 transition">
+        <span class="text-lg leading-none">🏆</span>
+        <span class="text-[11px] font-bold mt-1 tracking-tight">Batches</span>
+      </button>
+      <button onclick="switchTab('history')" id="tab-history" class="opacity-70 hover:opacity-100 flex flex-col items-center justify-center py-1 transition">
+        <span class="text-lg leading-none">📋</span>
+        <span class="text-[11px] font-bold mt-1 tracking-tight">History</span>
+      </button>
+    </nav>
+
+    <!-- ==================== OVERLAY: SCALED CENTER-SCREEN BATCH CELEBRATION ==================== -->
+    <div id="celebration-overlay" onclick="dismissCelebration()" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-[3px] flex items-center justify-center p-4 cursor-pointer">
+      <!-- HTML5 Canvas Particle Layer for Color-Matched Confetti & Fireworks -->
+      <canvas id="celebration-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <!-- Scaled Center Celebration Card -->
+      <div id="celebration-card" onclick="event.stopPropagation()" class="relative z-10 ios-card text-center border-2 shadow-2xl animate-celebration-pop flex flex-col items-center justify-center transition-all">
+        <div id="celebration-kicker" class="text-[11px] font-black uppercase tracking-widest text-orange-600">Batch Unlocked!</div>
+
+        <!-- Scaled Metallic Medal -->
+        <div id="celebration-medal-wrap" class="my-3 rounded-full flex items-center justify-center shadow-xl">
+          <span id="celebration-medal-emoji" class="leading-none">🥇</span>
+        </div>
+
+        <h2 id="celebration-title" class="font-black text-stone-900 tracking-tight">Gold Batch Earned!</h2>
+        <p id="celebration-subtitle" class="text-xs sm:text-sm text-stone-600 font-semibold mt-1 max-w-[260px]">
+          Perfection! You scored an A+ and claimed the top prize.
+        </p>
+
+        <div id="celebration-extra-pills" class="mt-2.5 flex flex-wrap items-center justify-center gap-1.5"></div>
+
+        <button type="button" onclick="dismissCelebration()" id="celebration-cta-btn" class="mt-4 w-full py-3 rounded-xl ios-btn-deep-orange font-extrabold text-sm tracking-tight shadow-md cursor-pointer">
+          Collect Batch & View Report →
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== OVERLAY: DAD ENCOURAGEMENT POP-UP ==================== -->
+    <div id="dad-note-modal" onclick="dismissDadNoteModal()" class="hidden absolute inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4 cursor-pointer">
+      <div onclick="event.stopPropagation()" class="ios-card w-full max-w-sm p-5 text-center border-2 border-orange-400 bg-gradient-to-b from-orange-50 via-white to-amber-50/80 shadow-2xl animate-celebration-pop space-y-3 cursor-default">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-b from-orange-400 to-orange-700 text-white flex items-center justify-center text-3xl shadow-md border border-orange-300">
+          🧡
+        </div>
+        <div id="dad-modal-badge" class="inline-block px-3 py-0.5 rounded-full bg-orange-100 border border-orange-300 text-[10px] font-black uppercase tracking-wider text-orange-800">
+          Milestone Unlocked
+        </div>
+        <h3 class="text-lg font-black text-stone-900 tracking-tight">A Note From Dad</h3>
+        <p id="dad-modal-quote" class="text-sm font-bold text-stone-800 leading-relaxed italic px-1"></p>
+        <div class="text-sm font-black text-orange-800">— Dad</div>
+        <button type="button" onclick="dismissDadNoteModal()" class="mt-2 w-full py-3 rounded-xl ios-btn-deep-orange font-extrabold text-sm tracking-tight shadow-md cursor-pointer">
+          Keep Climbing →
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: PROFILE SWITCHER, CREATOR & BACKUP ==================== -->
+    <div id="modal-profile" class="hidden absolute inset-0 bg-black/60 backdrop-blur-[2px] z-40 flex items-center justify-center p-4">
+      <div class="ios-card w-full max-w-md overflow-hidden animate-modal shadow-2xl border-2 border-orange-300">
+        <div class="ios-navbar px-4 py-3 flex items-center justify-between text-white">
+          <span class="font-extrabold text-base">Student Profiles & Storage</span>
+          <button id="btn-close-profile-modal" onclick="closeProfileModal()" class="text-xs font-bold bg-black/30 hover:bg-black/45 px-2.5 py-1 rounded-lg border border-orange-200/35">Done</button>
+        </div>
+        
+        <div class="p-4 space-y-3.5 ios-pinstripe-bg max-h-[82vh] overflow-y-auto ios-scroll">
+          <!-- Automatic Storage & Safari Home Screen Tip Banner -->
+          <div id="safari-tip-banner" class="ios-card p-3 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-300 flex items-start gap-2.5">
+            <span class="text-lg leading-none mt-0.5">📱</span>
+            <div class="flex-1 text-[11px] text-stone-700 leading-snug">
+              <div class="font-extrabold text-orange-900">Automatic iPhone Save Active</div>
+              <p class="mt-0.5">All progress saves automatically on this iPhone. For permanent edge-to-edge full screen (and to prevent Safari's 7-day inactive cleanup), tap <strong>Share (□↑) → Add to Home Screen</strong>.</p>
+            </div>
+            <button type="button" onclick="dismissSafariTip()" class="text-xs font-extrabold text-stone-400 hover:text-stone-700 px-1" aria-label="Dismiss tip">✕</button>
+          </div>
+
+          <!-- Existing Profiles List -->
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1.5 px-1">Select Active Student</div>
+            <div id="profile-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Create New Profile Form -->
+          <div class="ios-card p-3.5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Create New Profile</div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Student Name</label>
+              <input id="new-profile-name" type="text" maxlength="18" placeholder="e.g., Alex, Maya, Jordan..." class="w-full px-3 py-2 rounded-xl border border-orange-200 bg-orange-50/40 text-sm font-bold text-stone-900 focus:outline-none focus:border-orange-500 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Choose Avatar</label>
+              <div id="avatar-picker" class="grid grid-cols-6 gap-1.5">
+                <!-- Emoji buttons populated by JS -->
+              </div>
+            </div>
+            <button onclick="createProfile()" class="w-full py-2.5 rounded-xl ios-btn-primary font-extrabold text-sm">
+              + Add & Switch Profile
+            </button>
+          </div>
+
+          <!-- Optional Export / Import JSON Backup -->
+          <div class="ios-card p-3 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Optional Device Transfer Backup</div>
+            <p class="text-[11px] text-stone-500 font-medium">Progress saves automatically on this device. Export a file only if transferring to another phone or iPad.</p>
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <button type="button" onclick="exportBackupJSON()" class="ios-btn-silver py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1">
+                <span>⬇</span> Export .json
+              </button>
+              <button type="button" onclick="triggerImportBackup()" class="ios-btn-silver py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1">
+                <span>⬆</span> Import .json
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CUSTOM CONFIRMATION DIALOG ==================== -->
+    <div id="modal-dialog" class="hidden absolute inset-0 bg-black/60 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+      <div class="ios-card w-full max-w-xs p-4 text-center animate-modal shadow-2xl border-2 border-orange-300 space-y-3">
+        <div id="dialog-title" class="text-base font-black text-stone-900">Confirm Action</div>
+        <p id="dialog-message" class="text-xs sm:text-sm text-stone-600 font-medium">Are you sure?</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="closeDialog()" class="ios-btn-silver py-2 rounded-xl text-xs sm:text-sm font-bold">Cancel</button>
+          <button id="dialog-confirm-btn" class="ios-btn-primary py-2 rounded-xl text-xs sm:text-sm font-bold">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. WEB AUDIO SYNTHESIZER (Tactile Classic iPhone Clicks & Fanfares)
+       ========================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function getCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      return {
+        setEnabled(val) { enabled = val; },
+        isEnabled() { return enabled; },
+        tap() {
+          if (!enabled) return;
+          const c = getCtx();
+          if (!c) return;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, c.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, c.currentTime + 0.035);
+          gain.gain.setValueAtTime(0.14, c.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.035);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start();
+          osc.stop(c.currentTime + 0.04);
+        },
+        correct() {
+          if (!enabled) return;
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          [587.33, 880].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.045);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.14);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now + idx * 0.045);
+            osc.stop(now + idx * 0.045 + 0.15);
+          });
+        },
+        wrong() {
+          if (!enabled) return;
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.18);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        },
+        fanfare(tier = 'gold') {
+          if (!enabled) return;
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime;
+          const notes = tier === 'bronze'
+            ? [440, 554.37, 659.25]
+            : tier === 'silver'
+              ? [523.25, 659.25, 783.99]
+              : [523.25, 659.25, 783.99, 1046.50, 1318.51];
+          notes.forEach((freq, i) => {
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = tier === 'gold' ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.075);
+            gain.gain.setValueAtTime(tier === 'gold' ? 0.18 : 0.14, now + i * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.34);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now + i * 0.075);
+            osc.stop(now + i * 0.075 + 0.36);
+          });
+        }
+      };
+    })();
+
+    /* ==========================================================================
+       2. DUAL-LAYER AUTOMATIC PERSISTENCE (localStorage + IndexedDB + Persist API)
+       ========================================================================== */
+    const STORAGE_KEY = 'mathprep_classic_v2';
+    const IDB_NAME = 'MathPrepClassicDB';
+    const IDB_STORE = 'stateStore';
+
+    function mirrorToIndexedDB(dataObj) {
+      try {
+        if (!window.indexedDB) return;
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = (e) => {
+          const db = e.target.result;
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(JSON.stringify(dataObj), STORAGE_KEY);
+        };
+      } catch (err) {
+        // Ignore IndexedDB errors in private browsing
+      }
+    }
+
+    function restoreFromIndexedDBIfNeeded() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = (e) => {
+            const db = e.target.result;
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const getReq = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+            getReq.onsuccess = () => resolve(getReq.result || null);
+            getReq.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+
+    const AVATARS = ['🎓', '🚀', '⚡', '🧠', '🦁', '🦉', '🏀', '🎸', '🔬', '🏆', '🦊', '🌟'];
+
+    const DIFFICULTY_ORDER = ['very_easy', 'easy', 'high_school', 'college'];
+    const LADDER_STEPS = [10, 20, 30, 40, 50];
+    const RUNGS_TO_ADVANCE = 3;
+
+    const MODES = [
+      { id: 'addition', label: 'Sum', sub: 'Mental addition', icon: '➕' },
+      { id: 'subtraction', label: 'Deduction', sub: 'Mental subtraction', icon: '➖' },
+      { id: 'multiplication', label: 'Multiplication', sub: 'Products & tables', icon: '✖️' },
+      { id: 'division', label: 'Division', sub: 'Exact quotients', icon: '➗' },
+      { id: 'squares', label: 'Squares', sub: 'Perfect squares', icon: '²' },
+      { id: 'mixed', label: 'SAT Gauntlet', sub: 'Mixed operations', icon: '⚡' },
+      { id: 'weak', label: 'Weak Spots', sub: 'Missed & slow drills', icon: '🎯' }
+    ];
+
+    const DIFFICULTY_META = {
+      very_easy: {
+        label: 'Very Easy',
+        desc: 'Warmup fundamentals: sums/deductions (2–15), tables/division (2–6), and squares (2²–8²).',
+        addMin: 2, addMax: 15,
+        multMin: 2, multMax: 6,
+        sqMin: 2, sqMax: 8,
+        paceBase: 2.5,
+        paceHeavy: 2.8
+      },
+      easy: {
+        label: 'Easy',
+        desc: 'Core fluency: sums/deductions (5–35), tables/division (3–12), and squares (3²–13²).',
+        addMin: 5, addMax: 35,
+        multMin: 3, multMax: 12,
+        sqMin: 3, sqMax: 13,
+        paceBase: 3.5,
+        paceHeavy: 3.8
+      },
+      high_school: {
+        label: 'High School',
+        desc: 'Honors & SAT prep: sums/deductions (15–89), products/division (6–16), and squares (8²–20²).',
+        addMin: 15, addMax: 89,
+        multMin: 6, multMax: 16,
+        sqMin: 8, sqMax: 20,
+        paceBase: 5.0,
+        paceHeavy: 5.5
+      },
+      college: {
+        label: 'College',
+        desc: 'Rapid quantitative drills: sums/deductions (35–199), products/division (9–24), and squares (12²–25²).',
+        addMin: 35, addMax: 199,
+        multMin: 9, multMax: 24,
+        sqMin: 12, sqMax: 25,
+        paceBase: 7.0,
+        paceHeavy: 7.8
+      }
+    };
+
+    let config = {
+      mode: 'multiplication',
+      difficulty: 'very_easy',
+      questionCount: 10,
+      mixedOps: ['addition', 'subtraction', 'multiplication', 'division', 'squares']
+    };
+
+    let appData = {
+      activeProfileId: null,
+      soundEnabled: true,
+      safariTipDismissed: false,
+      profiles: []
+    };
+
+    // Curated pool of non-repeating "Dad" encouragement messages for ladder & difficulty milestones.
+    // Supports {name} (student profile name) and {milestone} (e.g., "20 Qs" or "Easy difficulty").
+    const DAD_ENCOURAGEMENT_POOL = [
+      { id: 'dad_01', text: 'Way to go, {name}! Stepping up to {milestone} shows real grit.' },
+      { id: 'dad_02', text: 'Look at you climbing into {milestone}, {name}. So proud of the steady effort you put in.' },
+      { id: 'dad_03', text: '{milestone} is officially yours, {name}! Keep that calm, sharp focus going.' },
+      { id: 'dad_04', text: 'Boom—{name} just unlocked {milestone}. Every solid drill session is paying off.' },
+      { id: 'dad_05', text: 'Sharp work, {name}. Welcome to {milestone}—take it one question at a time.' },
+      { id: 'dad_06', text: 'Way to stay locked in, {name}! You earned that move up to {milestone}.' },
+      { id: 'dad_07', text: '{name}, seeing you conquer the work to reach {milestone} is awesome. Keep building momentum!' },
+      { id: 'dad_08', text: 'New milestone for {name}: {milestone}! Consistency beats rushing every single time.' },
+      { id: 'dad_09', text: 'You made that jump to {milestone} look earned, {name}. Stay steady and trust your math.' },
+      { id: 'dad_10', text: 'Big step forward, {name}—{milestone} unlocked! Keep your head up and enjoy the climb.' },
+      { id: 'dad_11', text: 'Way to stick with it, {name}. {milestone} is a great checkpoint on your way to mastery.' },
+      { id: 'dad_12', text: 'Proud of your focus today, {name}. {milestone} is unlocked—keep sharpening those mental gears!' }
+    ];
+
+    function getNextDadMessage(profile) {
+      if (!profile) {
+        return { id: 'fallback', text: 'Way to go! Keep up the steady work.' };
+      }
+      if (!Array.isArray(profile.usedDadMessageIds)) {
+        profile.usedDadMessageIds = [];
+      }
+
+      const available = DAD_ENCOURAGEMENT_POOL.filter(m => !profile.usedDadMessageIds.includes(m.id));
+      let chosen;
+
+      if (available.length > 0) {
+        chosen = available[Math.floor(Math.random() * available.length)];
+      } else {
+        const lastId = profile.usedDadMessageIds[profile.usedDadMessageIds.length - 1];
+        const candidates = DAD_ENCOURAGEMENT_POOL.filter(m => m.id !== lastId);
+        chosen = (candidates.length > 0 ? candidates : DAD_ENCOURAGEMENT_POOL)[
+          Math.floor(Math.random() * (candidates.length > 0 ? candidates.length : DAD_ENCOURAGEMENT_POOL.length))
+        ];
+        profile.usedDadMessageIds = [];
+      }
+
+      profile.usedDadMessageIds.push(chosen.id);
+      return chosen;
+    }
+
+    function formatDadMessage(templateObj, profileName, milestoneLabel) {
+      const safeName = (profileName || 'there').trim();
+      const rawText = (templateObj && templateObj.text) ? templateObj.text : 'Way to go, {name}!';
+      const formatted = rawText
+        .replace(/\{name\}/g, safeName)
+        .replace(/\{milestone\}/g, milestoneLabel);
+      return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
+
+    /**
+     * Returns the dynamic desirable Lightning Pace target (seconds per question)
+     * scaled by difficulty level and operation cognitive complexity.
+     */
+    function getDesirablePaceTarget(diffKey, modeId) {
+      const spec = DIFFICULTY_META[diffKey] || DIFFICULTY_META.very_easy;
+      const isHeavyOp = (modeId === 'subtraction' || modeId === 'mixed' || modeId === 'weak');
+      return isHeavyOp ? spec.paceHeavy : spec.paceBase;
+    }
+
+    // Active Test Session Runtime State
+    let session = {
+      active: false,
+      questions: [],
+      currentIndex: 0,
+      currentInput: '',
+      locked: false,
+      startTime: 0,
+      questionStartTime: 0,
+      timerInterval: null,
+      results: [],
+      configSnapshot: null,
+      pendingDadNote: null
+    };
+
+    let selectedAvatarForNew = '🎓';
+    let selectedAvatarForOnboard = '🎓';
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function createDefaultTierLadder() {
+      return {
+        unlockedStepIndex: 0, // 0 -> 10 Qs, 1 -> 20 Qs, 2 -> 30 Qs, 3 -> 40 Qs, 4 -> 50 Qs
+        stepProgress: { 10: 0, 20: 0, 30: 0, 40: 0, 50: 0 },
+        history50: [] // Rolling window of last up to 5 attempts at 50 Qs
+      };
+    }
+
+    function createDefaultModeProgress() {
+      const prog = {};
+      MODES.forEach(m => {
+        if (m.id !== 'weak') {
+          prog[m.id] = {
+            unlockedDiffIndex: 0,
+            tiers: {
+              very_easy: createDefaultTierLadder(),
+              easy: createDefaultTierLadder(),
+              high_school: createDefaultTierLadder(),
+              college: createDefaultTierLadder()
+            }
+          };
+        }
+      });
+      return prog;
+    }
+
+    function ensureProfileMigrations(profile) {
+      if (!profile.modeProgress) {
+        profile.modeProgress = createDefaultModeProgress();
+      } else {
+        MODES.forEach(m => {
+          if (m.id === 'weak') return;
+          const existing = profile.modeProgress[m.id];
+          if (!existing || typeof existing.unlockedDiffIndex !== 'number' || !existing.tiers) {
+            const legacyDiffIdx = existing && typeof existing.unlockedIndex === 'number' ? existing.unlockedIndex : 0;
+            profile.modeProgress[m.id] = {
+              unlockedDiffIndex: legacyDiffIdx,
+              tiers: {
+                very_easy: createDefaultTierLadder(),
+                easy: createDefaultTierLadder(),
+                high_school: createDefaultTierLadder(),
+                college: createDefaultTierLadder()
+              }
+            };
+          } else {
+            DIFFICULTY_ORDER.forEach(dKey => {
+              if (!existing.tiers[dKey]) {
+                existing.tiers[dKey] = createDefaultTierLadder();
+              }
+              if (!existing.tiers[dKey].stepProgress) {
+                existing.tiers[dKey].stepProgress = { 10: 0, 20: 0, 30: 0, 40: 0, 50: 0 };
+              }
+              if (!Array.isArray(existing.tiers[dKey].history50)) {
+                const legacy50 = Math.min(RUNGS_TO_ADVANCE, existing.tiers[dKey].stepProgress[50] || 0);
+                existing.tiers[dKey].history50 = Array(legacy50).fill(true);
+              }
+            });
+          }
+        });
+      }
+      if (!profile.dailySeconds || typeof profile.dailySeconds !== 'object') {
+        profile.dailySeconds = {};
+      }
+      if (!Array.isArray(profile.usedDadMessageIds)) {
+        profile.usedDadMessageIds = [];
+      }
+      if (!profile.batches) {
+        profile.batches = { bronze: 0, silver: 0, gold: 0, streak: 0, lightning: 0 };
+      }
+      if (!profile.weakSpots) profile.weakSpots = {};
+      if (!Array.isArray(profile.history)) profile.history = [];
+      return profile;
+    }
+
+    function createDefaultProfile(name, avatar) {
+      return {
+        id: 'prof_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: name.trim() || 'Student',
+        avatar: avatar || '🎓',
+        createdAt: new Date().toISOString(),
+        currentAPlusStreak: 0,
+        bestAPlusStreak: 0,
+        usedDadMessageIds: [],
+        batches: {
+          bronze: 0,
+          silver: 0,
+          gold: 0,
+          streak: 0,
+          lightning: 0
+        },
+        modeProgress: createDefaultModeProgress(),
+        dailySeconds: {},
+        weakSpots: {},
+        history: []
+      };
+    }
+
+    async function loadState() {
+      let raw = null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+      } catch (e) {
+        raw = null;
+      }
+
+      if (!raw) {
+        raw = await restoreFromIndexedDBIfNeeded();
+      }
+
+      try {
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.profiles)) {
+            appData = {
+              activeProfileId: parsed.activeProfileId || null,
+              soundEnabled: parsed.soundEnabled !== false,
+              safariTipDismissed: Boolean(parsed.safariTipDismissed),
+              profiles: parsed.profiles.map(ensureProfileMigrations)
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved profile data:', e);
+      }
+
+      if (appData.profiles.length > 0) {
+        if (!appData.activeProfileId || !appData.profiles.some(p => p.id === appData.activeProfileId)) {
+          appData.activeProfileId = appData.profiles[0].id;
+        }
+      } else {
+        appData.activeProfileId = null;
+      }
+
+      SoundFX.setEnabled(appData.soundEnabled !== false);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        mirrorToIndexedDB(appData);
+      } catch (e) {
+        console.warn('Could not save profile data:', e);
+      }
+    }
+
+    function hasActiveProfile() {
+      return appData.profiles.length > 0 && Boolean(appData.activeProfileId);
+    }
+
+    function getActiveProfile() {
+      if (!hasActiveProfile()) return null;
+      const p = appData.profiles.find(p => p.id === appData.activeProfileId) || appData.profiles[0];
+      return ensureProfileMigrations(p);
+    }
+
+    /* ==========================================================================
+       2B. FIRST-RUN ONBOARDING FLOW
+       ========================================================================== */
+    function renderOnboardingScreen() {
+      const screen = document.getElementById('view-onboarding');
+      screen.classList.remove('hidden');
+
+      const picker = document.getElementById('onboard-avatar-picker');
+      picker.innerHTML = AVATARS.map(av => `
+        <button type="button" onclick="selectOnboardAvatar('${av}')"
+          class="py-2 rounded-xl text-xl border-2 transition ${
+            selectedAvatarForOnboard === av
+              ? 'bg-orange-100 border-orange-500 scale-105 shadow-sm'
+              : 'bg-orange-50/40 border-orange-200/70 hover:bg-orange-100/60'
+          }">
+          ${av}
+        </button>
+      `).join('');
+
+      setTimeout(() => {
+        const inp = document.getElementById('onboard-profile-name');
+        if (inp) inp.focus();
+      }, 100);
+    }
+
+    function selectOnboardAvatar(av) {
+      SoundFX.tap();
+      selectedAvatarForOnboard = av;
+      renderOnboardingScreen();
+    }
+
+    function completeOnboarding() {
+      const input = document.getElementById('onboard-profile-name');
+      const name = input.value.trim();
+      if (!name) {
+        input.classList.add('border-rose-500', 'animate-shake');
+        setTimeout(() => input.classList.remove('border-rose-500', 'animate-shake'), 400);
+        input.focus();
+        showToast('Please enter your name to create a profile.', '✏️');
+        return;
+      }
+
+      SoundFX.fanfare('gold');
+      const prof = createDefaultProfile(name, selectedAvatarForOnboard);
+      appData.profiles.push(prof);
+      appData.activeProfileId = prof.id;
+      saveState();
+
+      document.getElementById('view-onboarding').classList.add('hidden');
+      initUI();
+    }
+
+    /* ==========================================================================
+       2C. ACTIVE DAILY USAGE TRACKER & FULLSCREEN TOGGLE
+       ========================================================================== */
+    let lastInteractionTimestamp = Date.now();
+    let unsavedActiveSeconds = 0;
+
+    function recordUserActivity() {
+      lastInteractionTimestamp = Date.now();
+    }
+
+    ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach(evt => {
+      window.addEventListener(evt, recordUserActivity, { passive: true });
+    });
+
+    setInterval(() => {
+      if (!hasActiveProfile()) return;
+      const isVisible = document.visibilityState === 'visible';
+      const isActiveRecently = (Date.now() - lastInteractionTimestamp) < 60000 || session.active;
+
+      if (isVisible && isActiveRecently) {
+        const p = getActiveProfile();
+        if (!p) return;
+        const today = getTodayDateKey();
+        p.dailySeconds[today] = (p.dailySeconds[today] || 0) + 1;
+        unsavedActiveSeconds++;
+
+        if (p.dailySeconds[today] % 5 === 0) {
+          updateTodayMinutesBadge();
+        }
+        if (unsavedActiveSeconds >= 10) {
+          unsavedActiveSeconds = 0;
+          saveState();
+        }
+      }
+    }, 1000);
+
+    window.addEventListener('beforeunload', () => {
+      if (unsavedActiveSeconds > 0 && hasActiveProfile()) saveState();
+    });
+
+    function getTodayMinutes(profile = getActiveProfile()) {
+      if (!profile) return 0;
+      const secs = (profile.dailySeconds && profile.dailySeconds[getTodayDateKey()]) || 0;
+      return Math.floor(secs / 60);
+    }
+
+    function updateTodayMinutesBadge() {
+      const mins = getTodayMinutes();
+      const el = document.getElementById('header-minutes-count');
+      if (el) el.textContent = `${mins}m`;
+    }
+
+    function toggleFullScreen() {
+      SoundFX.tap();
+      const docEl = document.documentElement;
+      const isFS = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!isFS) {
+        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+        if (req) {
+          req.call(docEl).catch(() => {
+            showToast('In Safari, tap Share → Add to Home Screen for full screen!', '📱');
+          });
+        } else {
+          showToast('In Safari, tap Share → Add to Home Screen for full screen!', '📱');
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document).catch(() => {});
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(text, icon = '🔒') {
+      const toast = document.getElementById('ios-toast');
+      document.getElementById('ios-toast-icon').textContent = icon;
+      document.getElementById('ios-toast-text').textContent = text;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3100);
+    }
+
+    /* ==========================================================================
+       3. QUESTION GENERATOR ENGINE (Uniform Balanced Sampling)
+       ========================================================================== */
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateSingleQuestion(opType, cfg) {
+      const diffKey = cfg.difficulty || 'very_easy';
+      const spec = DIFFICULTY_META[diffKey] || DIFFICULTY_META.very_easy;
+
+      if (opType === 'addition') {
+        const a = randInt(spec.addMin, spec.addMax);
+        const b = randInt(spec.addMin, spec.addMax);
+        return {
+          op: 'SUM',
+          key: `add_${a}_${b}`,
+          prompt: `${a} + ${b}`,
+          answer: a + b
+        };
+      }
+
+      if (opType === 'subtraction') {
+        const b = randInt(spec.addMin, spec.addMax);
+        const diff = randInt(spec.addMin, spec.addMax);
+        const a = b + diff;
+        return {
+          op: 'DEDUCTION',
+          key: `sub_${a}_${b}`,
+          prompt: `${a} − ${b}`,
+          answer: diff
+        };
+      }
+
+      if (opType === 'division') {
+        const divisor = randInt(spec.multMin, spec.multMax);
+        const quotient = randInt(spec.multMin, spec.multMax);
+        const dividend = divisor * quotient;
+        return {
+          op: 'DIVISION',
+          key: `div_${dividend}_${divisor}`,
+          prompt: `${dividend} ÷ ${divisor}`,
+          answer: quotient
+        };
+      }
+
+      if (opType === 'squares') {
+        const n = randInt(spec.sqMin, spec.sqMax);
+        return {
+          op: 'SQUARES',
+          key: `sq_${n}`,
+          prompt: `${n}²`,
+          answer: n * n
+        };
+      }
+
+      const a = randInt(spec.multMin, spec.multMax);
+      const b = randInt(spec.multMin, spec.multMax);
+      return {
+        op: 'MULTIPLICATION',
+        key: `mul_${a}_${b}`,
+        prompt: `${a} × ${b}`,
+        answer: a * b
+      };
+    }
+
+    function buildQuestionSet(cfg, repeatQuestionList = null) {
+      if (Array.isArray(repeatQuestionList) && repeatQuestionList.length > 0) {
+        return repeatQuestionList.map(q => ({ ...q }));
+      }
+
+      const count = cfg.questionCount || 10;
+      const list = [];
+      const seenPrompts = new Set();
+      const profile = getActiveProfile();
+
+      if (cfg.mode === 'weak') {
+        const weakEntries = Object.values((profile && profile.weakSpots) || {})
+          .sort((a, b) => (b.misses * 3 + b.slowCount) - (a.misses * 3 + a.slowCount));
+        
+        for (let i = 0; i < Math.min(count, weakEntries.length); i++) {
+          const w = weakEntries[i];
+          list.push({
+            op: w.op || 'WEAK SPOT',
+            key: w.key,
+            prompt: w.prompt,
+            answer: w.answer
+          });
+          seenPrompts.add(w.prompt);
+        }
+
+        const fallbackOps = ['addition', 'subtraction', 'multiplication', 'division', 'squares'];
+        while (list.length < count) {
+          const op = fallbackOps[list.length % fallbackOps.length];
+          let q;
+          let tries = 0;
+          do {
+            q = generateSingleQuestion(op, cfg);
+            tries++;
+          } while (seenPrompts.has(q.prompt) && tries < 25);
+          seenPrompts.add(q.prompt);
+          list.push(q);
+        }
+
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+        return list;
+      }
+
+      let lastPrompt = '';
+      for (let i = 0; i < count; i++) {
+        let q;
+        let attempts = 0;
+        do {
+          if (cfg.mode === 'mixed') {
+            const pool = (cfg.mixedOps && cfg.mixedOps.length > 0)
+              ? cfg.mixedOps
+              : ['addition', 'subtraction', 'multiplication', 'division', 'squares'];
+            const chosenOp = pool[i % pool.length];
+            q = generateSingleQuestion(chosenOp, cfg);
+          } else {
+            q = generateSingleQuestion(cfg.mode, cfg);
+          }
+          attempts++;
+        } while ((seenPrompts.has(q.prompt) || q.prompt === lastPrompt) && attempts < 30);
+
+        seenPrompts.add(q.prompt);
+        lastPrompt = q.prompt;
+        list.push(q);
+      }
+
+      if (cfg.mode === 'mixed') {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+
+      return list;
+    }
+
+    /* ==========================================================================
+       4. UI RENDERING & ENDURANCE LADDER CUSTOMIZER CONTROLS
+       ========================================================================== */
+    function initUI() {
+      if (!hasActiveProfile()) {
+        renderOnboardingScreen();
+        return;
+      }
+      document.getElementById('view-onboarding').classList.add('hidden');
+      renderProfileHeader();
+      renderModeGrid();
+      renderMixedToggles();
+      syncCustomizerUI();
+      renderTrophyCase();
+      renderHistory();
+      updateSoundIcon();
+      updateTodayMinutesBadge();
+    }
+
+    function renderProfileHeader() {
+      const p = getActiveProfile();
+      if (!p) return;
+      document.getElementById('header-avatar').textContent = p.avatar;
+      document.getElementById('header-username').textContent = p.name;
+      document.getElementById('train-streak-val').textContent = p.currentAPlusStreak;
+      document.getElementById('train-welcome-msg').textContent = `Welcome back, ${p.name}!`;
+      updateTodayMinutesBadge();
+    }
+
+    function getModeProgress(modeId) {
+      const profile = getActiveProfile();
+      if (!profile.modeProgress[modeId]) {
+        profile.modeProgress[modeId] = {
+          unlockedDiffIndex: 0,
+          tiers: {
+            very_easy: createDefaultTierLadder(),
+            easy: createDefaultTierLadder(),
+            high_school: createDefaultTierLadder(),
+            college: createDefaultTierLadder()
+          }
+        };
+      }
+      return profile.modeProgress[modeId];
+    }
+
+    function renderModeGrid() {
+      const grid = document.getElementById('mode-grid');
+      const profile = getActiveProfile();
+      if (!profile) return;
+      const weakCount = Object.keys(profile.weakSpots || {}).length;
+
+      grid.innerHTML = MODES.map(m => {
+        const isActive = config.mode === m.id;
+        let rightBadge = '';
+        if (m.id === 'weak') {
+          if (weakCount > 0) {
+            rightBadge = `<span class="ml-auto text-[10px] font-black px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-orange-100 text-orange-800'}">${weakCount}</span>`;
+          }
+        } else {
+          const prog = getModeProgress(m.id);
+          const diffKey = DIFFICULTY_ORDER[prog.unlockedDiffIndex];
+          const tier = prog.tiers[diffKey];
+          const stepQ = LADDER_STEPS[tier.unlockedStepIndex];
+          const shortTier = `L${prog.unlockedDiffIndex + 1}•${stepQ}Q`;
+          rightBadge = `<span class="ml-auto text-[10px] font-black px-1.5 py-0.5 rounded-md ${isActive ? 'bg-black/25 text-orange-50' : 'bg-orange-100/80 text-orange-800'}">${shortTier}</span>`;
+        }
+
+        return `
+          <button type="button" onclick="selectMode('${m.id}')"
+            class="p-2.5 rounded-xl text-left transition flex items-center gap-2 border ${
+              isActive
+                ? 'ios-btn-primary border-orange-900 shadow-md'
+                : 'ios-btn-silver border-stone-300 hover:brightness-[0.99]'
+            }">
+            <span class="text-lg leading-none shrink-0">${m.icon}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs sm:text-sm font-black truncate leading-tight">${m.label}</div>
+              <div class="text-[10px] font-semibold truncate ${isActive ? 'text-orange-100' : 'text-stone-500'}">${m.sub}</div>
+            </div>
+            ${rightBadge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMixedToggles() {
+      const container = document.getElementById('mixed-toggles');
+      const ops = [
+        { id: 'addition', label: '➕ Sum' },
+        { id: 'subtraction', label: '➖ Deduction' },
+        { id: 'multiplication', label: '✖️ Multiplication' },
+        { id: 'division', label: '➗ Division' },
+        { id: 'squares', label: '² Squares' }
+      ];
+      container.innerHTML = ops.map(o => {
+        const active = config.mixedOps.includes(o.id);
+        return `
+          <button type="button" onclick="toggleMixedOp('${o.id}')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition ${
+              active ? 'ios-btn-primary border-orange-900' : 'bg-orange-50/70 text-stone-600 border-orange-200'
+            }">
+            ${o.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function syncCustomizerUI() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+
+      const isWeak = config.mode === 'weak';
+      const isMixed = config.mode === 'mixed';
+
+      if (!isWeak) {
+        const prog = getModeProgress(config.mode);
+        const currentDiffIdx = DIFFICULTY_ORDER.indexOf(config.difficulty);
+        if (currentDiffIdx > prog.unlockedDiffIndex || currentDiffIdx < 0) {
+          config.difficulty = DIFFICULTY_ORDER[prog.unlockedDiffIndex];
+        }
+
+        const tierData = prog.tiers[config.difficulty];
+        const currentStepIdx = LADDER_STEPS.indexOf(config.questionCount);
+        if (currentStepIdx > tierData.unlockedStepIndex || currentStepIdx < 0) {
+          config.questionCount = LADDER_STEPS[tierData.unlockedStepIndex];
+        }
+      } else {
+        if (!LADDER_STEPS.includes(config.questionCount)) {
+          config.questionCount = 10;
+        }
+      }
+
+      renderModeGrid();
+
+      document.getElementById('ctrl-difficulty').classList.toggle('hidden', isWeak);
+      document.getElementById('ctrl-mixed').classList.toggle('hidden', !isMixed);
+      document.getElementById('ctrl-weak').classList.toggle('hidden', !isWeak);
+
+      const spec = DIFFICULTY_META[config.difficulty] || DIFFICULTY_META.very_easy;
+      const pill = document.getElementById('range-badge-label');
+      const targetPace = getDesirablePaceTarget(config.difficulty, config.mode);
+
+      if (isWeak) {
+        const count = Object.keys(profile.weakSpots || {}).length;
+        pill.textContent = `${count} Saved Weak Spots`;
+        document.getElementById('weak-count-pill').textContent = `${count} Saved`;
+      } else {
+        const prog = getModeProgress(config.mode);
+        const maxUnlockedDiffIdx = prog.unlockedDiffIndex;
+
+        if (config.mode === 'multiplication' || config.mode === 'division') {
+          pill.textContent = `${spec.label} (${spec.multMin}–${spec.multMax})`;
+        } else if (config.mode === 'addition' || config.mode === 'subtraction') {
+          pill.textContent = `${spec.label} (${spec.addMin}–${spec.addMax})`;
+        } else if (config.mode === 'squares') {
+          pill.textContent = `${spec.label} (${spec.sqMin}²–${spec.sqMax}²)`;
+        } else {
+          pill.textContent = `${spec.label} • ${config.mixedOps.length} Ops`;
+        }
+
+        document.querySelectorAll('#difficulty-segments .ios-segment-btn').forEach(btn => {
+          const val = btn.dataset.val;
+          const idx = DIFFICULTY_ORDER.indexOf(val);
+          const isUnlocked = idx <= maxUnlockedDiffIdx;
+          const isSelected = val === config.difficulty;
+          const baseLabel = DIFFICULTY_META[val].label;
+
+          btn.textContent = isUnlocked ? baseLabel : `🔒 ${baseLabel}`;
+          btn.classList.toggle('active', isSelected);
+          btn.classList.toggle('locked', !isUnlocked);
+        });
+      }
+
+      document.getElementById('difficulty-desc').textContent = spec.desc;
+      document.getElementById('lightning-target-pill').textContent = `⚡ Lightning Pace: ≤ ${targetPace.toFixed(1)}s/q`;
+
+      // Render 5-Step Endurance Ladder Track (10 -> 20 -> 30 -> 40 -> 50 Qs)
+      renderEnduranceLadderUI(isWeak);
+
+      // Update Start Button CTA label
+      document.getElementById('btn-start-label').textContent = `Start ${config.questionCount}-Question Test`;
+    }
+
+    function renderEnduranceLadderUI(isWeak) {
+      const trackEl = document.getElementById('ladder-visual-track');
+      const rulePill = document.getElementById('ladder-rule-pill');
+      const progressBox = document.getElementById('ladder-progress-box');
+      const progressLabel = document.getElementById('ladder-progress-label');
+      const progressFrac = document.getElementById('ladder-progress-fraction');
+      const progressBarWrap = document.getElementById('ladder-progress-bar-wrap');
+      const progressBar = document.getElementById('ladder-progress-bar');
+      const rollingWrap = document.getElementById('ladder-rolling-window');
+
+      if (isWeak) {
+        rulePill.textContent = 'Free Practice Length';
+        progressBox.classList.add('hidden');
+        trackEl.innerHTML = LADDER_STEPS.map(qVal => {
+          const selected = config.questionCount === qVal;
+          return `
+            <button type="button" onclick="handleLadderStepClick(${qVal})"
+              class="py-2 px-1 rounded-xl border text-center transition ${
+                selected
+                  ? 'ios-btn-primary border-orange-900 shadow'
+                  : 'ios-btn-silver border-stone-300'
+              }">
+              <div class="text-xs sm:text-sm font-black">${qVal}</div>
+              <div class="text-[9px] font-bold opacity-85">Qs</div>
+            </button>
+          `;
+        }).join('');
+        return;
+      }
+
+      progressBox.classList.remove('hidden');
+      const prog = getModeProgress(config.mode);
+      const diffIdx = DIFFICULTY_ORDER.indexOf(config.difficulty);
+      const tierData = prog.tiers[config.difficulty];
+      const maxStepIdx = tierData.unlockedStepIndex;
+      const history50 = Array.isArray(tierData.history50) ? tierData.history50.slice(-5) : [];
+      const passes50 = history50.filter(Boolean).length;
+
+      trackEl.innerHTML = LADDER_STEPS.map((qVal, idx) => {
+        const isUnlocked = idx <= maxStepIdx;
+        const isSelected = config.questionCount === qVal;
+        const isCompletedRung = idx < maxStepIdx || (idx === 4 && prog.unlockedDiffIndex > diffIdx);
+
+        let subTag = '';
+        if (!isUnlocked) {
+          subTag = '🔒 Locked';
+        } else if (isCompletedRung) {
+          subTag = '✓ Done';
+        } else if (qVal === 50) {
+          subTag = `${passes50}/${RUNGS_TO_ADVANCE} in ${history50.length || 0}/5`;
+        } else {
+          const stepCount = tierData.stepProgress[qVal] || 0;
+          subTag = `${Math.min(RUNGS_TO_ADVANCE, stepCount)}/${RUNGS_TO_ADVANCE}`;
+        }
+
+        return `
+          <button type="button" onclick="handleLadderStepClick(${qVal})"
+            class="py-2 px-1 rounded-xl border text-center transition flex flex-col items-center justify-center ${
+              isSelected
+                ? 'ios-btn-primary border-orange-900 shadow-md scale-[1.02]'
+                : isUnlocked
+                  ? 'ios-btn-silver border-stone-300'
+                  : 'bg-stone-200/70 border-stone-300 text-stone-400 opacity-75'
+            }">
+            <div class="text-xs sm:text-sm font-black leading-tight">${isUnlocked ? `${qVal} Qs` : `🔒 ${qVal}`}</div>
+            <div class="text-[9px] font-extrabold mt-0.5 ${isSelected ? 'text-orange-100' : isCompletedRung ? 'text-orange-700' : 'text-stone-500'}">${subTag}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeQ = config.questionCount;
+      const activeStepIdx = LADDER_STEPS.indexOf(activeQ);
+
+      if (activeQ < 50) {
+        progressBarWrap.classList.remove('hidden');
+        rollingWrap.classList.add('hidden');
+        const activeRuns = Math.min(RUNGS_TO_ADVANCE, tierData.stepProgress[activeQ] || 0);
+        const nextQ = LADDER_STEPS[activeStepIdx + 1];
+        rulePill.textContent = '3 Consecutive A or A+';
+
+        if (activeStepIdx < maxStepIdx) {
+          progressLabel.textContent = `${nextQ} Qs Unlocked! (${activeQ} Qs A/A+ Streak: ${tierData.stepProgress[activeQ] || 0})`;
+          progressFrac.textContent = '✓';
+          progressBar.style.width = '100%';
+        } else {
+          progressLabel.textContent = `Unlock ${nextQ} Qs: Get ${RUNGS_TO_ADVANCE} Consecutive A or A+ (≥93%)`;
+          progressFrac.textContent = `${activeRuns} / ${RUNGS_TO_ADVANCE}`;
+          progressBar.style.width = `${(activeRuns / RUNGS_TO_ADVANCE) * 100}%`;
+        }
+      } else {
+        progressBarWrap.classList.add('hidden');
+        rollingWrap.classList.remove('hidden');
+        rulePill.textContent = '3 of Last 5 (≥93% A/A+)';
+
+        const slotsHtml = [];
+        for (let i = 0; i < 5; i++) {
+          if (i < history50.length) {
+            const passed = history50[i];
+            slotsHtml.push(`
+              <div class="py-1.5 rounded-lg border text-center text-[11px] font-black ${
+                passed
+                  ? 'bg-gradient-to-b from-amber-400 to-orange-600 text-white border-orange-700 shadow-sm'
+                  : 'bg-rose-100 text-rose-700 border-rose-300'
+              }">
+                ${passed ? '✓ ≥A' : '✕ <A'}
+              </div>
+            `);
+          } else {
+            slotsHtml.push(`
+              <div class="py-1.5 rounded-lg border border-dashed border-orange-300 bg-white/70 text-center text-[11px] font-bold text-stone-400">
+                Test ${i + 1}
+              </div>
+            `);
+          }
+        }
+        rollingWrap.innerHTML = slotsHtml.join('');
+
+        if (diffIdx >= DIFFICULTY_ORDER.length - 1) {
+          progressLabel.textContent = `Final Tier Rolling Form (${history50.length}/5 recent tests)`;
+          progressFrac.textContent = `${passes50} / 5 ≥A`;
+        } else {
+          const nextDiffKey = DIFFICULTY_ORDER[diffIdx + 1];
+          const nextDiffLabel = DIFFICULTY_META[nextDiffKey].label;
+          if (prog.unlockedDiffIndex > diffIdx) {
+            progressLabel.textContent = `${nextDiffLabel} Difficulty Unlocked!`;
+            progressFrac.textContent = '✓';
+          } else {
+            progressLabel.textContent = `Unlock ${nextDiffLabel}: ${RUNGS_TO_ADVANCE} A/A+ (≥93%) in Last 5 Tests`;
+            progressFrac.textContent = `${passes50} / ${RUNGS_TO_ADVANCE} Passes`;
+          }
+        }
+      }
+    }
+
+    function selectMode(modeId) {
+      SoundFX.tap();
+      config.mode = modeId;
+      if (modeId !== 'weak') {
+        const prog = getModeProgress(modeId);
+        config.difficulty = DIFFICULTY_ORDER[prog.unlockedDiffIndex];
+        const tierData = prog.tiers[config.difficulty];
+        config.questionCount = LADDER_STEPS[tierData.unlockedStepIndex];
+      }
+      syncCustomizerUI();
+    }
+
+    function handleDifficultyClick(level) {
+      const prog = getModeProgress(config.mode);
+      const targetIdx = DIFFICULTY_ORDER.indexOf(level);
+      if (targetIdx > prog.unlockedDiffIndex) {
+        SoundFX.wrong();
+        const prevKey = DIFFICULTY_ORDER[targetIdx - 1];
+        const prevLabel = DIFFICULTY_META[prevKey].label;
+        const targetLabel = DIFFICULTY_META[level].label;
+        showToast(`Complete the 50-Question Endurance Ladder (3 of 5 ≥A) on ${prevLabel} to unlock ${targetLabel}!`, '🔒');
+        return;
+      }
+
+      SoundFX.tap();
+      config.difficulty = level;
+      const tierData = prog.tiers[level];
+      config.questionCount = LADDER_STEPS[tierData.unlockedStepIndex];
+      syncCustomizerUI();
+    }
+
+    function handleLadderStepClick(qVal) {
+      if (config.mode === 'weak') {
+        SoundFX.tap();
+        config.questionCount = qVal;
+        syncCustomizerUI();
+        return;
+      }
+
+      const prog = getModeProgress(config.mode);
+      const tierData = prog.tiers[config.difficulty];
+      const targetStepIdx = LADDER_STEPS.indexOf(qVal);
+
+      if (targetStepIdx > tierData.unlockedStepIndex) {
+        SoundFX.wrong();
+        const prevQ = LADDER_STEPS[targetStepIdx - 1];
+        const currentStreak = tierData.stepProgress[prevQ] || 0;
+        const needed = Math.max(1, RUNGS_TO_ADVANCE - currentStreak);
+        showToast(`Score ${needed} more consecutive A or A+ (≥93%) on ${prevQ} Qs to unlock ${qVal} Qs!`, '🔒');
+        return;
+      }
+
+      SoundFX.tap();
+      config.questionCount = qVal;
+      syncCustomizerUI();
+    }
+
+    function toggleMixedOp(opId) {
+      SoundFX.tap();
+      if (config.mixedOps.includes(opId)) {
+        if (config.mixedOps.length > 1) {
+          config.mixedOps = config.mixedOps.filter(x => x !== opId);
+        }
+      } else {
+        config.mixedOps.push(opId);
+      }
+      renderMixedToggles();
+      syncCustomizerUI();
+    }
+
+    /* ==========================================================================
+       5. NAVIGATION & TABS
+       ========================================================================== */
+    function switchTab(tabName) {
+      if (session.active) return;
+      SoundFX.tap();
+
+      ['train', 'badges', 'history'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          btn.classList.add('ios-tab-active');
+          btn.classList.remove('opacity-70');
+        } else {
+          btn.classList.remove('ios-tab-active');
+          btn.classList.add('opacity-70');
+        }
+      });
+
+      document.getElementById('view-test').classList.add('hidden');
+      document.getElementById('view-results').classList.add('hidden');
+      document.getElementById('bottom-tabbar').classList.remove('hidden');
+
+      const titles = {
+        train: 'MathPrep Classic',
+        badges: 'Trophy Case & Batches',
+        history: 'Session History'
+      };
+      document.getElementById('header-title').textContent = titles[tabName] || 'MathPrep Classic';
+
+      if (tabName === 'badges') renderTrophyCase();
+      if (tabName === 'history') renderHistory();
+      if (tabName === 'train') syncCustomizerUI();
+    }
+
+    /* ==========================================================================
+       6. ACTIVE TEST ENGINE & AUTO-SUBMIT NUMPAD
+       ========================================================================== */
+    function startNewTest(customCfg = null, repeatQuestionList = null) {
+      SoundFX.tap();
+      const activeCfg = customCfg ? JSON.parse(JSON.stringify(customCfg)) : JSON.parse(JSON.stringify(config));
+      const questions = buildQuestionSet(activeCfg, repeatQuestionList);
+
+      session = {
+        active: true,
+        questions,
+        currentIndex: 0,
+        currentInput: '',
+        locked: false,
+        startTime: performance.now(),
+        questionStartTime: performance.now(),
+        timerInterval: null,
+        results: [],
+        configSnapshot: activeCfg
+      };
+
+      ['view-train', 'view-results', 'view-badges', 'view-history', 'bottom-tabbar'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('view-test').classList.remove('hidden');
+      document.getElementById('header-title').textContent = `${getModeLabel(activeCfg.mode)} (${activeCfg.questionCount}Q)`;
+
+      renderCurrentQuestion();
+
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      session.timerInterval = setInterval(updateTimerTelemetry, 100);
+    }
+
+    function getModeLabel(modeId) {
+      const found = MODES.find(m => m.id === modeId);
+      return found ? found.label : 'Practice Test';
+    }
+
+    function updateTimerTelemetry() {
+      if (!session.active) return;
+      const elapsedSec = (performance.now() - session.startTime) / 1000;
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = (elapsedSec % 60).toFixed(1).padStart(4, '0');
+      document.getElementById('test-timer-display').textContent = `${String(mins).padStart(2, '0')}:${secs}`;
+
+      const answered = session.results.length;
+      const avg = answered > 0 ? (elapsedSec / answered).toFixed(1) : '0.0';
+      document.getElementById('test-pace-display').textContent = `Avg: ${avg}s/q`;
+    }
+
+    function renderCurrentQuestion() {
+      const q = session.questions[session.currentIndex];
+      const total = session.questions.length;
+
+      document.getElementById('test-progress-text').textContent = `Question ${session.currentIndex + 1} / ${total}`;
+      document.getElementById('test-progress-bar').style.width = `${((session.currentIndex) / total) * 100}%`;
+
+      const correctSoFar = session.results.filter(r => r.correct).length;
+      const liveAcc = session.results.length === 0 ? 100 : Math.round((correctSoFar / session.results.length) * 100);
+      document.getElementById('test-accuracy-live').textContent = `${liveAcc}%`;
+
+      document.getElementById('question-tag').textContent = q.op;
+      document.getElementById('question-text').textContent = q.prompt;
+
+      session.currentInput = '';
+      session.locked = false;
+      session.questionStartTime = performance.now();
+      updateAnswerSlotUI('neutral');
+    }
+
+    function updateAnswerSlotUI(state, feedbackText = '') {
+      const display = document.getElementById('answer-input-display');
+      const card = document.getElementById('flashcard-box');
+      const slot = document.getElementById('answer-slot');
+      const pill = document.getElementById('feedback-pill');
+      const cursor = document.getElementById('answer-cursor');
+
+      display.textContent = session.currentInput;
+      cursor.classList.toggle('hidden', session.locked);
+
+      card.classList.remove('border-amber-500', 'bg-amber-50', 'border-rose-600', 'bg-rose-50', 'animate-pop', 'animate-shake');
+      slot.classList.remove('border-amber-500', 'bg-amber-100/80', 'border-rose-600', 'bg-rose-100/70');
+      display.classList.remove('text-amber-700', 'text-rose-700', 'text-orange-700');
+
+      if (state === 'correct') {
+        card.classList.add('border-amber-500', 'bg-amber-50', 'animate-pop');
+        slot.classList.add('border-amber-500', 'bg-amber-100/80');
+        display.classList.add('text-amber-700');
+        pill.textContent = feedbackText || '✓ Exact!';
+        pill.className = 'h-5 mt-1.5 text-xs font-extrabold tracking-wide z-10 text-amber-700 opacity-100';
+      } else if (state === 'wrong') {
+        card.classList.add('border-rose-600', 'bg-rose-50', 'animate-shake');
+        slot.classList.add('border-rose-600', 'bg-rose-100/70');
+        display.classList.add('text-rose-700');
+        pill.textContent = feedbackText;
+        pill.className = 'h-5 mt-1.5 text-xs font-extrabold tracking-wide z-10 text-rose-700 opacity-100';
+      } else {
+        display.classList.add('text-orange-700');
+        pill.innerHTML = '&nbsp;';
+        pill.className = 'h-5 mt-1.5 text-xs font-extrabold tracking-wide z-10 opacity-0';
+      }
+    }
+
+    function pressDigit(digit) {
+      if (!session.active || session.locked) return;
+      const q = session.questions[session.currentIndex];
+      const expectedStr = String(q.answer);
+
+      if (session.currentInput.length >= expectedStr.length + 1) return;
+
+      SoundFX.tap();
+      session.currentInput += digit;
+      updateAnswerSlotUI('neutral');
+
+      if (session.currentInput === expectedStr) {
+        handleQuestionResolved(true);
+        return;
+      }
+
+      if (session.currentInput.length === expectedStr.length) {
+        handleQuestionResolved(false);
+      }
+    }
+
+    function backspaceInput() {
+      if (!session.active || session.locked || session.currentInput.length === 0) return;
+      SoundFX.tap();
+      session.currentInput = session.currentInput.slice(0, -1);
+      updateAnswerSlotUI('neutral');
+    }
+
+    function clearInput() {
+      if (!session.active || session.locked || session.currentInput.length === 0) return;
+      SoundFX.tap();
+      session.currentInput = '';
+      updateAnswerSlotUI('neutral');
+    }
+
+    function handleQuestionResolved(isCorrect) {
+      session.locked = true;
+      const q = session.questions[session.currentIndex];
+      const elapsedMs = performance.now() - session.questionStartTime;
+      const targetSec = getDesirablePaceTarget(session.configSnapshot.difficulty, session.configSnapshot.mode);
+
+      session.results.push({
+        prompt: q.prompt,
+        answer: q.answer,
+        userAnswer: session.currentInput,
+        correct: isCorrect,
+        timeMs: elapsedMs,
+        op: q.op,
+        key: q.key
+      });
+
+      if (isCorrect) {
+        SoundFX.correct();
+        const fastLabel = elapsedMs <= (targetSec * 1000) ? `⚡ ${(elapsedMs / 1000).toFixed(1)}s` : '✓ Correct';
+        updateAnswerSlotUI('correct', fastLabel);
+      } else {
+        SoundFX.wrong();
+        updateAnswerSlotUI('wrong', `Answer: ${q.answer}`);
+      }
+
+      const delay = isCorrect ? 240 : 780;
+      setTimeout(() => {
+        if (!session.active) return;
+        session.currentIndex++;
+        if (session.currentIndex >= session.questions.length) {
+          finishTestSession();
+        } else {
+          renderCurrentQuestion();
+        }
+      }, delay);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!session.active) return;
+      if (e.key >= '0' && e.key <= '9') {
+        e.preventDefault();
+        highlightNumpadKey(e.key);
+        pressDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        highlightNumpadKey('Backspace');
+        backspaceInput();
+      } else if (e.key === 'Escape' || e.key === 'Delete') {
+        e.preventDefault();
+        highlightNumpadKey('Escape');
+        clearInput();
+      }
+    });
+
+    function highlightNumpadKey(keyVal) {
+      const btn = document.querySelector(`.numpad-key[data-key="${keyVal}"], .numpad-key-fn[data-key="${keyVal}"]`);
+      if (btn) {
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 90);
+      }
+    }
+
+    // Bind instant pointer/touch numpad handling so Safari/mobile taps never feel delayed or require extra pressure
+    function bindInstantNumpadEvents() {
+      const grid = document.getElementById('numpad-grid');
+      if (!grid || grid.dataset.bound === 'true') return;
+      grid.dataset.bound = 'true';
+
+      let lastTouchFireTime = 0;
+
+      function triggerButtonAction(btn) {
+        if (!btn || !session.active || session.locked) return;
+        const digit = btn.dataset.digit;
+        const fn = btn.dataset.fn;
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 85);
+
+        if (typeof digit === 'string') {
+          pressDigit(digit);
+        } else if (fn === 'backspace') {
+          backspaceInput();
+        } else if (fn === 'clear') {
+          clearInput();
+        }
+      }
+
+      grid.addEventListener('touchstart', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        e.preventDefault();
+        lastTouchFireTime = Date.now();
+        triggerButtonAction(btn);
+      }, { passive: false });
+
+      grid.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') return;
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        e.preventDefault();
+        triggerButtonAction(btn);
+      });
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (Date.now() - lastTouchFireTime < 450) return;
+        triggerButtonAction(btn);
+      });
+    }
+
+    function confirmQuitTest() {
+      openDialog(
+        'Quit Current Test?',
+        'Your progress on this test will not be graded or saved.',
+        () => {
+          session.active = false;
+          if (session.timerInterval) clearInterval(session.timerInterval);
+          switchTab('train');
+        }
+      );
+    }
+
+    /* ==========================================================================
+       7. SCALED CENTER-SCREEN BATCH CELEBRATION & PARTICLE ENGINE
+       ========================================================================== */
+    let celebrationAnimId = null;
+
+    function launchBatchCelebration(rec) {
+      const overlay = document.getElementById('celebration-overlay');
+      const card = document.getElementById('celebration-card');
+      const medalWrap = document.getElementById('celebration-medal-wrap');
+      const medalEmoji = document.getElementById('celebration-medal-emoji');
+      const kicker = document.getElementById('celebration-kicker');
+      const title = document.getElementById('celebration-title');
+      const subtitle = document.getElementById('celebration-subtitle');
+      const extraPills = document.getElementById('celebration-extra-pills');
+      const ctaBtn = document.getElementById('celebration-cta-btn');
+
+      // Reset classes
+      card.className = 'relative z-10 ios-card text-center border-2 shadow-2xl animate-celebration-pop flex flex-col items-center justify-center transition-all';
+      medalWrap.className = 'my-3 rounded-full flex items-center justify-center shadow-xl';
+
+      let palette = [];
+      let celebrationScale = 'bronze';
+
+      if (rec.earnedBatch === 'bronze') {
+        // SMALL CELEBRATION FOR BRONZE (A-)
+        celebrationScale = 'bronze';
+        card.classList.add('w-full', 'max-w-[285px]', 'p-4', 'border-amber-600/60', 'bg-gradient-to-b', 'from-white', 'to-amber-50/70');
+        medalWrap.classList.add('w-16', 'h-16', 'badge-bronze');
+        medalEmoji.className = 'text-3xl leading-none';
+        medalEmoji.textContent = '🥉';
+        kicker.textContent = `Grade ${rec.grade} (${rec.accuracyPct}%)`;
+        title.className = 'text-lg font-black text-stone-900 tracking-tight';
+        title.textContent = 'Bronze Batch Earned!';
+        subtitle.textContent = 'Nice work! You passed with an A- and collected a Bronze Batch.';
+        ctaBtn.className = 'mt-3.5 w-full py-2.5 rounded-xl ios-btn-amber font-extrabold text-xs tracking-tight shadow cursor-pointer';
+        palette = ['#cd7f32', '#e09f5a', '#a85d1c', '#f5cba0', '#d97706'];
+      } else if (rec.earnedBatch === 'silver') {
+        // MEDIUM CELEBRATION FOR SILVER (A)
+        celebrationScale = 'silver';
+        card.classList.add('w-full', 'max-w-[330px]', 'p-5', 'border-stone-400', 'bg-gradient-to-b', 'from-white', 'via-stone-50', 'to-orange-50/60');
+        medalWrap.classList.add('w-24', 'h-24', 'badge-silver');
+        medalEmoji.className = 'text-5xl leading-none';
+        medalEmoji.textContent = '🥈';
+        kicker.textContent = `Grade ${rec.grade} (${rec.accuracyPct}%)`;
+        title.className = 'text-xl font-black text-stone-900 tracking-tight';
+        title.textContent = 'Silver Batch Earned!';
+        subtitle.textContent = 'Sharp accuracy! You earned a Silver Batch and climbed the Endurance Ladder.';
+        ctaBtn.className = 'mt-4 w-full py-3 rounded-xl ios-btn-primary font-extrabold text-sm tracking-tight shadow-md cursor-pointer';
+        palette = ['#ffffff', '#e2e8f0', '#cbd5e1', '#94a3b8', '#f8fafc', '#fbbf24'];
+      } else {
+        // BIG CELEBRATION FOR GOLD (A+)
+        celebrationScale = 'gold';
+        card.classList.add('w-full', 'max-w-[375px]', 'p-6', 'border-amber-400', 'bg-gradient-to-b', 'from-amber-50', 'via-white', 'to-orange-50');
+        medalWrap.classList.add('w-28', 'h-28', 'badge-gold', 'glow-gold-pulse');
+        medalEmoji.className = 'text-6xl leading-none';
+        medalEmoji.textContent = '🥇';
+        kicker.textContent = `Grade ${rec.grade} (${rec.accuracyPct}%) • Perfection!`;
+        title.className = 'text-2xl font-black text-stone-900 tracking-tight';
+        title.textContent = 'GOLD BATCH UNLOCKED!';
+        subtitle.textContent = 'Outstanding mastery! You scored an A+ and claimed the Gold Batch.';
+        ctaBtn.className = 'mt-4 w-full py-3.5 rounded-xl ios-btn-deep-orange font-extrabold text-sm tracking-tight shadow-lg cursor-pointer';
+        palette = ['#ffd026', '#fff6b3', '#ff9900', '#ff5500', '#ffe066', '#ffffff'];
+      }
+
+      const pills = [];
+      if (rec.earnedStreakBatch) {
+        pills.push(`<span class="px-2.5 py-0.5 rounded-full badge-platinum text-white text-[11px] font-extrabold">🔥 ${getActiveProfile().currentAPlusStreak}x A+ Streak!</span>`);
+      }
+      if (rec.earnedLightningBatch) {
+        pills.push(`<span class="px-2.5 py-0.5 rounded-full badge-lightning text-white text-[11px] font-extrabold">⚡ Lightning Pace!</span>`);
+      }
+      extraPills.innerHTML = pills.join('');
+
+      overlay.classList.remove('hidden');
+      SoundFX.fanfare(celebrationScale);
+      startCelebrationParticles(celebrationScale, palette);
+    }
+
+    function openDadNoteModal(dadNote) {
+      if (!dadNote) return;
+      document.getElementById('dad-modal-badge').textContent = dadNote.badge || 'Milestone Unlocked';
+      document.getElementById('dad-modal-quote').textContent = `“${dadNote.quote}”`;
+      document.getElementById('dad-note-modal').classList.remove('hidden');
+      SoundFX.fanfare('silver');
+    }
+
+    function dismissDadNoteModal() {
+      const modal = document.getElementById('dad-note-modal');
+      if (modal.classList.contains('hidden')) return;
+      SoundFX.tap();
+      modal.classList.add('hidden');
+      session.pendingDadNote = null;
+    }
+
+    function dismissCelebration() {
+      const overlay = document.getElementById('celebration-overlay');
+      if (overlay.classList.contains('hidden')) return;
+      SoundFX.tap();
+      overlay.classList.add('hidden');
+      if (celebrationAnimId) {
+        cancelAnimationFrame(celebrationAnimId);
+        celebrationAnimId = null;
+      }
+
+      // Show "Dad" encouragement pop-up right after the batch earned celebration closes
+      if (session.pendingDadNote) {
+        const noteToShow = session.pendingDadNote;
+        session.pendingDadNote = null;
+        setTimeout(() => openDadNoteModal(noteToShow), 120);
+      }
+    }
+
+    function startCelebrationParticles(scale, palette) {
+      const canvas = document.getElementById('celebration-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+
+      if (celebrationAnimId) cancelAnimationFrame(celebrationAnimId);
+
+      const particles = [];
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
+      function spawnConfettiBurst(x, y, count, speedMult) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (2.5 + Math.random() * 6.5) * speedMult;
+          particles.push({
+            type: 'confetti',
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            size: 5 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            gravity: 0.16,
+            drag: 0.985,
+            alpha: 1,
+            decay: 0.008 + Math.random() * 0.006
+          });
+        }
+      }
+
+      function spawnFireworkShell(targetX, targetY) {
+        const sparkCount = 46;
+        const baseColor = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < sparkCount; i++) {
+          const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.15;
+          const speed = 2.2 + Math.random() * 5.2;
+          particles.push({
+            type: 'spark',
+            x: targetX,
+            y: targetY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2.5 + Math.random() * 2.5,
+            color: i % 3 === 0 ? '#ffffff' : baseColor,
+            gravity: 0.08,
+            drag: 0.96,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.008
+          });
+        }
+      }
+
+      if (scale === 'bronze') {
+        // Small confetti pop
+        spawnConfettiBurst(cx, cy, 42, 0.85);
+      } else if (scale === 'silver') {
+        // Medium twin shimmer confetti burst
+        spawnConfettiBurst(cx, cy, 85, 1.1);
+        setTimeout(() => spawnConfettiBurst(cx * 0.55, cy * 0.65, 35, 0.9), 260);
+        setTimeout(() => spawnConfettiBurst(cx * 1.45, cy * 0.65, 35, 0.9), 420);
+      } else {
+        // Big Gold Fireworks + Multi-wave Confetti Spectacle
+        spawnConfettiBurst(cx, cy, 130, 1.35);
+        spawnFireworkShell(cx * 0.45, cy * 0.42);
+        setTimeout(() => spawnFireworkShell(cx * 1.55, cy * 0.38), 280);
+        setTimeout(() => {
+          spawnFireworkShell(cx, cy * 0.3);
+          spawnConfettiBurst(cx, cy * 0.5, 75, 1.15);
+        }, 620);
+        setTimeout(() => spawnFireworkShell(cx * 0.35, cy * 0.55), 980);
+        setTimeout(() => spawnFireworkShell(cx * 1.65, cy * 0.52), 1250);
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y > canvas.height + 20) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          if (p.type === 'confetti') {
+            p.rotation += p.vRot;
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = p.color;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          celebrationAnimId = requestAnimationFrame(loop);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          celebrationAnimId = null;
+        }
+      }
+
+      celebrationAnimId = requestAnimationFrame(loop);
+    }
+
+    /* ==========================================================================
+       8. GRADING SCALE, ENDURANCE LADDER ADVANCEMENT & RESULTS REPORT
+       ========================================================================== */
+    function calculateLetterGrade(pct) {
+      if (pct >= 97) return 'A+';
+      if (pct >= 93) return 'A';
+      if (pct >= 90) return 'A-';
+      if (pct >= 87) return 'B+';
+      if (pct >= 83) return 'B';
+      if (pct >= 80) return 'B-';
+      if (pct >= 77) return 'C+';
+      if (pct >= 73) return 'C';
+      if (pct >= 70) return 'C-';
+      if (pct >= 60) return 'D';
+      return 'F';
+    }
+
+    function evaluateEnduranceLadderProgression(snap, grade, profile = getActiveProfile()) {
+      const modeId = snap.mode;
+      const diffKey = snap.difficulty;
+      const qCount = snap.questionCount;
+
+      if (modeId === 'weak' || !DIFFICULTY_ORDER.includes(diffKey) || !LADDER_STEPS.includes(qCount)) {
+        return { unlockCallout: null, progressCallout: null, resetCallout: null, dadNote: null };
+      }
+
+      const prog = getModeProgress(modeId);
+      const diffIdx = DIFFICULTY_ORDER.indexOf(diffKey);
+      const tierData = prog.tiers[diffKey];
+      const stepIdx = LADDER_STEPS.indexOf(qCount);
+      const isQualifyingGrade = (grade === 'A+' || grade === 'A'); // >= 93%
+
+      let unlockCallout = null;
+      let progressCallout = null;
+      let resetCallout = null;
+      let dadNote = null;
+
+      if (qCount < 50) {
+        if (isQualifyingGrade) {
+          tierData.stepProgress[qCount] = (tierData.stepProgress[qCount] || 0) + 1;
+          if (stepIdx === tierData.unlockedStepIndex && tierData.stepProgress[qCount] >= RUNGS_TO_ADVANCE) {
+            tierData.unlockedStepIndex = stepIdx + 1;
+            const nextQ = LADDER_STEPS[tierData.unlockedStepIndex];
+            unlockCallout = `🔓 ${nextQ}-Question Rung Unlocked!`;
+            if (config.mode === modeId && config.difficulty === diffKey) {
+              config.questionCount = nextQ;
+            }
+            const msgObj = getNextDadMessage(profile);
+            dadNote = {
+              badge: `${nextQ}-Question Rung Unlocked`,
+              quote: formatDadMessage(msgObj, profile && profile.name, `${nextQ} questions`)
+            };
+          } else if (stepIdx === tierData.unlockedStepIndex) {
+            const nextQ = LADDER_STEPS[stepIdx + 1];
+            progressCallout = `🪜 ${nextQ} Qs Progress: ${tierData.stepProgress[qCount]} / ${RUNGS_TO_ADVANCE} Consecutive A/A+`;
+          }
+        } else {
+          if (stepIdx === tierData.unlockedStepIndex && (tierData.stepProgress[qCount] || 0) > 0) {
+            resetCallout = `⚠️ Streak Reset to 0/${RUNGS_TO_ADVANCE} (Needs 3 consecutive A or A+)`;
+          }
+          tierData.stepProgress[qCount] = 0;
+        }
+      } else {
+        if (!Array.isArray(tierData.history50)) tierData.history50 = [];
+        tierData.history50.push(isQualifyingGrade);
+        if (tierData.history50.length > 5) {
+          tierData.history50 = tierData.history50.slice(-5);
+        }
+
+        const passesInLast5 = tierData.history50.filter(Boolean).length;
+        const windowSize = tierData.history50.length;
+        tierData.stepProgress[50] = passesInLast5;
+
+        if (diffIdx === prog.unlockedDiffIndex && prog.unlockedDiffIndex < DIFFICULTY_ORDER.length - 1) {
+          const nextDiffKey = DIFFICULTY_ORDER[diffIdx + 1];
+          const nextDiffLabel = DIFFICULTY_META[nextDiffKey].label;
+
+          if (passesInLast5 >= RUNGS_TO_ADVANCE) {
+            prog.unlockedDiffIndex += 1;
+            unlockCallout = `🏆 ${nextDiffLabel} Difficulty Unlocked! (${passesInLast5}/${windowSize} A/A+ • Reset to 10 Qs)`;
+
+            if (config.mode === modeId) {
+              config.difficulty = nextDiffKey;
+              config.questionCount = 10;
+            }
+            const msgObj = getNextDadMessage(profile);
+            dadNote = {
+              badge: `${nextDiffLabel} Difficulty Unlocked`,
+              quote: formatDadMessage(msgObj, profile && profile.name, `${nextDiffLabel} difficulty`)
+            };
+          } else if (isQualifyingGrade) {
+            progressCallout = `🏔️ ${nextDiffLabel} Unlock: ${passesInLast5}/${RUNGS_TO_ADVANCE} Passes in Last ${windowSize}/5 Tests`;
+          } else {
+            resetCallout = `📊 ${nextDiffLabel} Window: ${passesInLast5}/${RUNGS_TO_ADVANCE} Passes in Last ${windowSize}/5 Tests`;
+          }
+        }
+      }
+
+      return { unlockCallout, progressCallout, resetCallout, dadNote };
+    }
+
+    function finishTestSession() {
+      session.active = false;
+      if (session.timerInterval) clearInterval(session.timerInterval);
+
+      const totalTimeSec = (performance.now() - session.startTime) / 1000;
+      const totalQ = session.results.length;
+      const correctCount = session.results.filter(r => r.correct).length;
+      const accuracyPct = Math.round((correctCount / totalQ) * 100);
+      const avgSecPerQ = Number((totalTimeSec / totalQ).toFixed(2));
+      const grade = calculateLetterGrade(accuracyPct);
+      const targetPaceSec = getDesirablePaceTarget(session.configSnapshot.difficulty, session.configSnapshot.mode);
+
+      const profile = getActiveProfile();
+
+      // Update Weak Spots database using dynamic pace target
+      session.results.forEach(r => {
+        if (!r.correct) {
+          if (!profile.weakSpots[r.key]) {
+            profile.weakSpots[r.key] = {
+              key: r.key,
+              prompt: r.prompt,
+              answer: r.answer,
+              op: r.op,
+              misses: 0,
+              slowCount: 0
+            };
+          }
+          profile.weakSpots[r.key].misses += 1;
+        } else if (r.timeMs > targetPaceSec * 1350) {
+          if (!profile.weakSpots[r.key]) {
+            profile.weakSpots[r.key] = {
+              key: r.key,
+              prompt: r.prompt,
+              answer: r.answer,
+              op: r.op,
+              misses: 0,
+              slowCount: 0
+            };
+          }
+          profile.weakSpots[r.key].slowCount += 1;
+        } else if (profile.weakSpots[r.key]) {
+          profile.weakSpots[r.key].misses = Math.max(0, profile.weakSpots[r.key].misses - 1);
+          if (profile.weakSpots[r.key].misses === 0 && profile.weakSpots[r.key].slowCount <= 1) {
+            delete profile.weakSpots[r.key];
+          }
+        }
+      });
+
+      // Evaluate Batches & Consecutive A+ Streak
+      let earnedBatch = null;
+      let earnedStreakBatch = false;
+      let earnedLightningBatch = false;
+
+      if (grade === 'A-') {
+        profile.batches.bronze += 1;
+        earnedBatch = 'bronze';
+        profile.currentAPlusStreak = 0;
+      } else if (grade === 'A') {
+        profile.batches.silver += 1;
+        earnedBatch = 'silver';
+        profile.currentAPlusStreak = 0;
+        if (avgSecPerQ <= targetPaceSec) {
+          profile.batches.lightning += 1;
+          earnedLightningBatch = true;
+        }
+      } else if (grade === 'A+') {
+        profile.batches.gold += 1;
+        earnedBatch = 'gold';
+        profile.currentAPlusStreak += 1;
+        if (profile.currentAPlusStreak > profile.bestAPlusStreak) {
+          profile.bestAPlusStreak = profile.currentAPlusStreak;
+        }
+        if (profile.currentAPlusStreak >= 2) {
+          profile.batches.streak += 1;
+          earnedStreakBatch = true;
+        }
+        if (avgSecPerQ <= targetPaceSec) {
+          profile.batches.lightning += 1;
+          earnedLightningBatch = true;
+        }
+      } else {
+        profile.currentAPlusStreak = 0;
+      }
+
+      // Evaluate Endurance Ladder Progression
+      const ladderOutcome = evaluateEnduranceLadderProgression(session.configSnapshot, grade, profile);
+      session.pendingDadNote = (ladderOutcome && ladderOutcome.dadNote) ? ladderOutcome.dadNote : null;
+
+      const diffSpec = DIFFICULTY_META[session.configSnapshot.difficulty] || DIFFICULTY_META.very_easy;
+      const sessionRecord = {
+        id: 'sess_' + Date.now(),
+        date: new Date().toISOString(),
+        mode: session.configSnapshot.mode,
+        modeLabel: session.configSnapshot.mode === 'weak'
+          ? `Weak Spots (${totalQ}Q)`
+          : `${getModeLabel(session.configSnapshot.mode)} • ${diffSpec.label} (${totalQ}Q)`,
+        questionCount: totalQ,
+        correctCount,
+        accuracyPct,
+        grade,
+        totalTimeSec: Number(totalTimeSec.toFixed(1)),
+        avgSecPerQ,
+        targetPaceSec,
+        earnedBatch,
+        earnedStreakBatch,
+        earnedLightningBatch,
+        ladderOutcome,
+        configSnapshot: session.configSnapshot
+      };
+
+      profile.history.unshift(sessionRecord);
+      if (profile.history.length > 100) profile.history.pop();
+
+      saveState();
+      renderProfileHeader();
+      renderResultsScreen(sessionRecord);
+
+      // Pop scaled center-screen celebration modal if Bronze, Silver, or Gold Batch earned;
+      // otherwise pop the "Dad" note directly if a ladder/difficulty milestone was unlocked.
+      if (earnedBatch) {
+        launchBatchCelebration(sessionRecord);
+      } else if (session.pendingDadNote) {
+        const noteToShow = session.pendingDadNote;
+        session.pendingDadNote = null;
+        openDadNoteModal(noteToShow);
+      }
+    }
+
+    function renderResultsScreen(rec) {
+      document.getElementById('view-test').classList.add('hidden');
+      document.getElementById('view-results').classList.remove('hidden');
+      document.getElementById('bottom-tabbar').classList.remove('hidden');
+      document.getElementById('header-title').textContent = 'Test Results';
+
+      // Grade Circle Styling (Unified Warm Orange / Amber / Crimson Palette)
+      const circle = document.getElementById('result-grade-circle');
+      circle.className = 'w-24 h-24 rounded-3xl flex flex-col items-center justify-center shadow-lg border-2 text-white';
+      if (rec.grade.startsWith('A')) {
+        circle.classList.add('bg-gradient-to-b', 'from-amber-400', 'via-orange-500', 'to-orange-700', 'border-amber-200');
+      } else if (rec.grade.startsWith('B')) {
+        circle.classList.add('bg-gradient-to-b', 'from-orange-400', 'to-orange-600', 'border-orange-200');
+      } else if (rec.grade.startsWith('C')) {
+        circle.classList.add('bg-gradient-to-b', 'from-amber-500', 'to-amber-700', 'border-amber-200');
+      } else {
+        circle.classList.add('bg-gradient-to-b', 'from-rose-600', 'to-rose-800', 'border-rose-200');
+      }
+
+      document.getElementById('result-grade-letter').textContent = rec.grade;
+      document.getElementById('result-accuracy-pct').textContent = `${rec.accuracyPct}%`;
+
+      // Batch Display
+      const batchBox = document.getElementById('result-batch-box');
+      const batchMedal = document.getElementById('result-batch-medal');
+      const batchTitle = document.getElementById('result-batch-title');
+
+      if (rec.earnedBatch) {
+        batchBox.classList.remove('hidden');
+        batchMedal.className = 'w-20 h-20 rounded-full flex items-center justify-center text-3xl';
+        if (rec.earnedBatch === 'gold') {
+          batchMedal.classList.add('badge-gold');
+          batchMedal.textContent = '🥇';
+          batchTitle.textContent = 'Gold Batch!';
+        } else if (rec.earnedBatch === 'silver') {
+          batchMedal.classList.add('badge-silver');
+          batchMedal.textContent = '🥈';
+          batchTitle.textContent = 'Silver Batch!';
+        } else {
+          batchMedal.classList.add('badge-bronze');
+          batchMedal.textContent = '🥉';
+          batchTitle.textContent = 'Bronze Batch!';
+        }
+      } else {
+        batchBox.classList.add('hidden');
+      }
+
+      // Headline & Subtext
+      const headline = document.getElementById('result-headline');
+      const subtext = document.getElementById('result-subtext');
+      const isPassing = rec.accuracyPct >= 90;
+
+      if (rec.grade === 'A+') {
+        headline.textContent = 'College-Ready Mastery!';
+        subtext.textContent = `Gold Batch collected! Global A+ streak: ${getActiveProfile().currentAPlusStreak}.`;
+      } else if (rec.grade === 'A') {
+        headline.textContent = 'Sharp Accuracy!';
+        subtext.textContent = rec.questionCount === 50
+          ? 'Silver Batch earned — AND counts as a pass in your 5-test Difficulty Gate!'
+          : 'Silver Batch earned — AND advances your Endurance Ladder streak!';
+      } else if (rec.grade === 'A-') {
+        headline.textContent = 'Solid Passing Score!';
+        subtext.textContent = 'Bronze Batch unlocked! Score A (≥93%) or A+ to climb the Endurance Ladder.';
+      } else {
+        headline.textContent = `Grade ${rec.grade} — Below A- Target`;
+        subtext.textContent = 'Score 90% (A-) or higher to earn a Batch, or 93%+ (A) to climb the ladder.';
+      }
+
+      // Bonus & Ladder Callout Pills
+      const bonusContainer = document.getElementById('result-bonus-banners');
+      let bonusHtml = '';
+      if (rec.ladderOutcome) {
+        if (rec.ladderOutcome.unlockCallout) {
+          bonusHtml += `<span class="px-3 py-1 rounded-full ios-btn-deep-orange text-white text-xs font-extrabold shadow border border-orange-200">${rec.ladderOutcome.unlockCallout}</span>`;
+        }
+        if (rec.ladderOutcome.progressCallout) {
+          bonusHtml += `<span class="px-3 py-1 rounded-full bg-orange-100 text-orange-900 border border-orange-300 text-xs font-extrabold">${rec.ladderOutcome.progressCallout}</span>`;
+        }
+        if (rec.ladderOutcome.resetCallout) {
+          bonusHtml += `<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold">${rec.ladderOutcome.resetCallout}</span>`;
+        }
+      }
+      if (rec.earnedStreakBatch) {
+        bonusHtml += `<span class="px-3 py-1 rounded-full badge-platinum text-white text-xs font-extrabold shadow">🔥 Consecutive A+ Batch Unlocked (${getActiveProfile().currentAPlusStreak}x)!</span>`;
+      }
+      if (rec.earnedLightningBatch) {
+        bonusHtml += `<span class="px-3 py-1 rounded-full badge-lightning text-white text-xs font-extrabold shadow">⚡ SAT Lightning Batch (≤${rec.targetPaceSec}s/q)!</span>`;
+      }
+      bonusContainer.innerHTML = bonusHtml;
+
+      // Telemetry Numbers
+      document.getElementById('result-score-frac').textContent = `${rec.correctCount} / ${rec.questionCount}`;
+      document.getElementById('result-total-time').textContent = `${rec.totalTimeSec}s`;
+      document.getElementById('result-avg-pace').textContent = `${rec.avgSecPerQ}s/q`;
+      document.getElementById('result-target-pace-sub').textContent = `Target: ≤${rec.targetPaceSec.toFixed(1)}s/q`;
+
+      // Action Buttons
+      const actionsBox = document.getElementById('result-actions');
+      const nextStepLabel = `${getModeLabel(config.mode)} • ${DIFFICULTY_META[config.difficulty].label} (${config.questionCount}Q)`;
+
+      if (!isPassing) {
+        actionsBox.innerHTML = `
+          <button onclick="repeatLastTest()" class="w-full py-3.5 rounded-2xl ios-btn-amber font-extrabold text-base flex items-center justify-center gap-2 cursor-pointer">
+            <span>↻ Repeat This Test (Aim for A-)</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="startNewTest(session.configSnapshot)" class="ios-btn-primary py-2.5 rounded-xl font-bold text-xs sm:text-sm">New Questions</button>
+            <button onclick="switchTab('train')" class="ios-btn-silver py-2.5 rounded-xl font-bold text-xs sm:text-sm">Back to Ladder</button>
+          </div>
+        `;
+      } else {
+        actionsBox.innerHTML = `
+          <button onclick="startNewTest(config)" class="w-full py-3.5 rounded-2xl ios-btn-deep-orange font-extrabold text-base flex items-center justify-center gap-2 cursor-pointer">
+            <span>Next Round (${nextStepLabel}) →</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="switchTab('badges')" class="ios-btn-silver py-2.5 rounded-xl font-bold text-xs sm:text-sm">🏆 View Batches</button>
+            <button onclick="switchTab('train')" class="ios-btn-silver py-2.5 rounded-xl font-bold text-xs sm:text-sm">View Ladder</button>
+          </div>
+        `;
+      }
+
+      // Dedicated Missed Problems Review Card
+      const missedItems = session.results.filter(r => !r.correct);
+      const missedCard = document.getElementById('result-missed-card');
+      const missedBadge = document.getElementById('result-missed-badge');
+      const missedListEl = document.getElementById('result-missed-list');
+
+      if (missedItems.length > 0) {
+        missedCard.classList.remove('hidden');
+        missedBadge.textContent = `${missedItems.length} Missed`;
+        missedListEl.innerHTML = missedItems.map(r => `
+          <div class="py-2 flex items-center justify-between gap-2">
+            <div class="font-extrabold text-stone-900">${r.prompt}</div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold line-through">You: ${r.userAnswer}</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-black">Ans: ${r.answer}</span>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        missedCard.classList.add('hidden');
+      }
+
+      // Full Question Breakdown List
+      document.getElementById('result-review-summary').textContent =
+        missedItems.length === 0 ? '100% Clean Sweep!' : `${missedItems.length} added to Weak Spots`;
+
+      const listEl = document.getElementById('result-review-list');
+      listEl.innerHTML = session.results.map(r => {
+        const sec = (r.timeMs / 1000).toFixed(1);
+        const isSlow = r.timeMs > rec.targetPaceSec * 1000;
+        return `
+          <div class="py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black ${
+                r.correct ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'
+              }">${r.correct ? '✓' : '✕'}</span>
+              <span class="font-bold text-stone-800">${r.prompt} = <span class="text-orange-700">${r.answer}</span></span>
+              ${!r.correct ? `<span class="text-[11px] font-semibold text-rose-600 line-through">(typed ${r.userAnswer})</span>` : ''}
+            </div>
+            <span class="text-[11px] font-bold tabular-nums ${isSlow ? 'text-amber-700' : 'text-stone-400'}">${sec}s</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function repeatLastTest() {
+      startNewTest(session.configSnapshot, session.questions);
+    }
+
+    /* ==========================================================================
+       9. TROPHY CASE ("BATCHES") & HISTORY RENDERING
+       ========================================================================== */
+    function renderTrophyCase() {
+      const p = getActiveProfile();
+      if (!p) return;
+      document.getElementById('trophy-avatar').textContent = p.avatar;
+      document.getElementById('trophy-username').textContent = p.name;
+      document.getElementById('trophy-best-streak').textContent = p.bestAPlusStreak;
+
+      const totalTests = p.history.length;
+      const avgAcc = totalTests > 0
+        ? Math.round(p.history.reduce((acc, s) => acc + s.accuracyPct, 0) / totalTests)
+        : 0;
+      document.getElementById('trophy-stats-line').textContent = `${totalTests} Tests Completed • ${avgAcc}% Avg Accuracy`;
+
+      document.getElementById('count-gold').textContent = p.batches.gold;
+      document.getElementById('count-silver').textContent = p.batches.silver;
+      document.getElementById('count-bronze').textContent = p.batches.bronze;
+      document.getElementById('count-streak').textContent = p.batches.streak;
+      document.getElementById('count-lightning').textContent = p.batches.lightning;
+
+      const totalBatches = p.batches.gold + p.batches.silver + p.batches.bronze + p.batches.streak + p.batches.lightning;
+      document.getElementById('total-batches-count').textContent = `${totalBatches} Total`;
+
+      const weakContainer = document.getElementById('trophy-weak-list');
+      const weakArr = Object.values(p.weakSpots || {})
+        .sort((a, b) => (b.misses * 3 + b.slowCount) - (a.misses * 3 + a.slowCount));
+
+      if (weakArr.length === 0) {
+        weakContainer.innerHTML = `<span class="text-xs text-stone-400 font-medium italic">No weak spots recorded yet — keep testing!</span>`;
+      } else {
+        weakContainer.innerHTML = weakArr.slice(0, 14).map(w => `
+          <span class="px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200 text-orange-900 text-xs font-extrabold">
+            ${w.prompt} <span class="text-orange-400 font-normal">(${w.answer})</span>
+          </span>
+        `).join('');
+      }
+    }
+
+    function launchWeakSpotsDirectly() {
+      config.mode = 'weak';
+      startNewTest(config);
+    }
+
+    function renderDailyActivityCard(profile) {
+      const dailyMap = profile.dailySeconds || {};
+      const todayKey = getTodayDateKey();
+      const todayMins = Math.floor((dailyMap[todayKey] || 0) / 60);
+
+      const last7 = [];
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date();
+        dt.setDate(dt.getDate() - i);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        const key = `${y}-${m}-${d}`;
+        const secs = dailyMap[key] || 0;
+        const mins = Math.round(secs / 60);
+        const dayShort = dt.toLocaleDateString(undefined, { weekday: 'short' });
+        last7.push({ key, secs, mins, dayShort, isToday: i === 0 });
+      }
+
+      const weekTotalMins = last7.reduce((sum, d) => sum + d.mins, 0);
+      const activeDaysCount = last7.filter(d => d.secs > 0).length;
+      const dailyAvgMins = activeDaysCount > 0 ? Math.round(weekTotalMins / activeDaysCount) : 0;
+
+      document.getElementById('activity-today-mins').textContent = `${todayMins} min`;
+      document.getElementById('activity-week-mins').textContent = `${weekTotalMins} min`;
+      document.getElementById('activity-avg-mins').textContent = `${dailyAvgMins} min`;
+
+      const maxMins = Math.max(10, ...last7.map(d => d.mins));
+      const barsContainer = document.getElementById('activity-chart-bars');
+      barsContainer.innerHTML = last7.map(d => {
+        const pct = d.secs === 0 ? 6 : Math.max(14, Math.min(100, Math.round((d.mins / maxMins) * 100)));
+        const barColor = d.isToday
+          ? 'bg-gradient-to-t from-orange-600 to-amber-400'
+          : d.secs > 0
+            ? 'bg-gradient-to-t from-amber-600 to-amber-400'
+            : 'bg-orange-200/70';
+        return `
+          <div class="flex flex-col items-center justify-end h-full gap-1">
+            <span class="text-[9px] font-extrabold text-stone-500 tabular-nums">${d.mins > 0 ? d.mins + 'm' : ''}</span>
+            <div class="w-full max-w-[24px] rounded-t-md ${barColor} transition-all" style="height: ${pct}%"></div>
+            <span class="text-[10px] font-extrabold ${d.isToday ? 'text-orange-700' : 'text-stone-500'}">${d.dayShort}</span>
+          </div>
+        `;
+      }).join('');
+
+      const allKeys = Object.keys(dailyMap).sort((a, b) => b.localeCompare(a));
+      const rowsEl = document.getElementById('activity-date-rows');
+      if (allKeys.length === 0) {
+        rowsEl.innerHTML = `<div class="py-2 text-center text-stone-400 font-medium">Active minutes will appear here as you practice.</div>`;
+      } else {
+        rowsEl.innerHTML = allKeys.slice(0, 14).map(k => {
+          const secs = dailyMap[k] || 0;
+          const mins = Math.floor(secs / 60);
+          const remSecs = secs % 60;
+          const label = k === todayKey ? `Today (${k})` : k;
+          const timeText = mins > 0 ? `${mins} min ${remSecs}s` : `${remSecs}s`;
+          return `
+            <div class="py-1.5 flex items-center justify-between">
+              <span class="font-bold text-stone-700">${label}</span>
+              <span class="font-extrabold text-orange-700 tabular-nums">${timeText}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderHistory() {
+      const p = getActiveProfile();
+      if (!p) return;
+      renderDailyActivityCard(p);
+      const list = document.getElementById('history-list');
+
+      if (!p.history || p.history.length === 0) {
+        list.innerHTML = `
+          <div class="ios-card p-8 text-center space-y-2">
+            <div class="text-3xl">📋</div>
+            <div class="text-sm font-extrabold text-stone-700">No Sessions Recorded Yet</div>
+            <p class="text-xs text-stone-500">Complete a test in the Train tab to build your score log and collect batches.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = p.history.map((s, idx) => {
+        const d = new Date(s.date);
+        const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' • ' +
+                        d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+
+        let gradeColor = 'bg-stone-600 text-white';
+        if (s.grade.startsWith('A')) gradeColor = 'bg-gradient-to-b from-amber-500 to-orange-600 text-white';
+        else if (s.grade.startsWith('B')) gradeColor = 'bg-orange-400 text-white';
+        else if (s.grade.startsWith('C')) gradeColor = 'bg-amber-600 text-white';
+        else gradeColor = 'bg-rose-700 text-white';
+
+        const batchIcon = s.earnedBatch === 'gold' ? '🥇'
+          : s.earnedBatch === 'silver' ? '🥈'
+          : s.earnedBatch === 'bronze' ? '🥉' : '';
+
+        return `
+          <div class="ios-card p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl ${gradeColor} flex flex-col items-center justify-center shrink-0 shadow-sm">
+                <span class="text-base font-black leading-none">${s.grade}</span>
+                <span class="text-[10px] font-bold opacity-90 mt-0.5">${s.accuracyPct}%</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs sm:text-sm font-extrabold text-stone-900 truncate">${s.modeLabel}</span>
+                  <span>${batchIcon}</span>
+                  ${s.earnedStreakBatch ? '<span>🔥</span>' : ''}
+                  ${s.earnedLightningBatch ? '<span>⚡</span>' : ''}
+                </div>
+                <div class="text-[11px] font-semibold text-stone-500">
+                  ${s.correctCount}/${s.questionCount} • ${s.totalTimeSec}s (${s.avgSecPerQ}s/q)
+                </div>
+                <div class="text-[10px] text-stone-400 font-medium">${dateStr}</div>
+              </div>
+            </div>
+
+            <button onclick="rerunHistoryConfig(${idx})" class="ios-btn-silver px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold shrink-0">
+              ↻ Retake
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function rerunHistoryConfig(idx) {
+      const p = getActiveProfile();
+      const rec = p.history[idx];
+      if (rec && rec.configSnapshot) {
+        startNewTest(rec.configSnapshot);
+      }
+    }
+
+    function confirmClearHistory() {
+      const p = getActiveProfile();
+      if (!p || !p.history.length) return;
+      openDialog(
+        'Clear Session History?',
+        `This removes past test logs for ${p.name}, while keeping your earned Batches and Endurance Ladder progress.`,
+        () => {
+          p.history = [];
+          saveState();
+          renderHistory();
+        }
+      );
+    }
+
+    /* ==========================================================================
+       10. MULTI-USER LOCAL PROFILES, JSON BACKUP & DIALOG HELPERS
+       ========================================================================== */
+    function openProfileModal() {
+      if (session.active) return;
+      SoundFX.tap();
+      document.getElementById('safari-tip-banner').classList.toggle('hidden', Boolean(appData.safariTipDismissed));
+      renderProfileModalContent();
+      document.getElementById('modal-profile').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      SoundFX.tap();
+      document.getElementById('modal-profile').classList.add('hidden');
+    }
+
+    function dismissSafariTip() {
+      SoundFX.tap();
+      appData.safariTipDismissed = true;
+      saveState();
+      document.getElementById('safari-tip-banner').classList.add('hidden');
+    }
+
+    function renderProfileModalContent() {
+      const list = document.getElementById('profile-list');
+      list.innerHTML = appData.profiles.map(p => {
+        const isCurrent = p.id === appData.activeProfileId;
+        const totalBatches = p.batches.gold + p.batches.silver + p.batches.bronze;
+        const todayMins = getTodayMinutes(p);
+        return `
+          <div class="ios-card p-2.5 flex items-center justify-between gap-2 ${isCurrent ? 'border-2 border-orange-500 bg-orange-50/50' : ''}">
+            <button type="button" onclick="switchProfile('${p.id}')" class="flex-1 flex items-center gap-2.5 text-left min-w-0">
+              <span class="text-2xl">${p.avatar}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-black text-stone-900 truncate flex items-center gap-1.5">
+                  <span>${p.name}</span>
+                  ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-orange-600 text-white font-bold">ACTIVE</span>' : ''}
+                </div>
+                <div class="text-[11px] font-semibold text-stone-500">
+                  ⏱️ ${todayMins}m today • ${p.history.length} Tests • ${totalBatches} Medals
+                </div>
+              </div>
+            </button>
+            ${appData.profiles.length > 1 ? `
+              <button type="button" onclick="deleteProfile('${p.id}')" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg">Delete</button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const picker = document.getElementById('avatar-picker');
+      picker.innerHTML = AVATARS.map(av => `
+        <button type="button" onclick="selectNewAvatar('${av}')"
+          class="py-1.5 rounded-lg text-lg border transition ${
+            selectedAvatarForNew === av ? 'bg-orange-100 border-orange-500 scale-105' : 'bg-orange-50/40 border-orange-200 hover:bg-orange-100/60'
+          }">
+          ${av}
+        </button>
+      `).join('');
+    }
+
+    function selectNewAvatar(av) {
+      SoundFX.tap();
+      selectedAvatarForNew = av;
+      renderProfileModalContent();
+    }
+
+    function switchProfile(id) {
+      SoundFX.tap();
+      appData.activeProfileId = id;
+      saveState();
+      renderProfileHeader();
+      syncCustomizerUI();
+      renderTrophyCase();
+      renderHistory();
+      renderProfileModalContent();
+      closeProfileModal();
+    }
+
+    function createProfile() {
+      const input = document.getElementById('new-profile-name');
+      const name = input.value.trim();
+      if (!name) {
+        input.focus();
+        return;
+      }
+      SoundFX.correct();
+      const prof = createDefaultProfile(name, selectedAvatarForNew);
+      appData.profiles.push(prof);
+      appData.activeProfileId = prof.id;
+      input.value = '';
+      saveState();
+      renderProfileHeader();
+      syncCustomizerUI();
+      renderTrophyCase();
+      renderHistory();
+      closeProfileModal();
+    }
+
+    function deleteProfile(id) {
+      if (appData.profiles.length <= 1) return;
+      const target = appData.profiles.find(p => p.id === id);
+      openDialog(
+        `Delete ${target.name}?`,
+        'All saved sessions, ladder unlocks, and batches for this profile will be permanently removed.',
+        () => {
+          appData.profiles = appData.profiles.filter(p => p.id !== id);
+          if (appData.activeProfileId === id) {
+            appData.activeProfileId = appData.profiles[0].id;
+          }
+          saveState();
+          renderProfileHeader();
+          syncCustomizerUI();
+          renderProfileModalContent();
+        }
+      );
+    }
+
+    function exportBackupJSON() {
+      SoundFX.tap();
+      try {
+        const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mathprep_backup_${getTodayDateKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup file downloaded!', '💾');
+      } catch (e) {
+        showToast('Could not export backup file.', '⚠️');
+      }
+    }
+
+    function triggerImportBackup() {
+      SoundFX.tap();
+      document.getElementById('import-backup-input').click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.profiles) || parsed.profiles.length === 0) {
+            showToast('Invalid backup file format.', '⚠️');
+            return;
+          }
+          appData = {
+            activeProfileId: parsed.activeProfileId || parsed.profiles[0].id,
+            soundEnabled: parsed.soundEnabled !== false,
+            safariTipDismissed: Boolean(parsed.safariTipDismissed),
+            profiles: parsed.profiles.map(ensureProfileMigrations)
+          };
+          saveState();
+          closeProfileModal();
+          initUI();
+          showToast('Profiles & ladder progress restored!', '✅');
+        } catch (err) {
+          showToast('Could not read backup JSON file.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function toggleSound() {
+      appData.soundEnabled = !appData.soundEnabled;
+      SoundFX.setEnabled(appData.soundEnabled);
+      if (appData.soundEnabled) SoundFX.tap();
+      saveState();
+      updateSoundIcon();
+    }
+
+    function updateSoundIcon() {
+      document.getElementById('sound-icon').textContent = appData.soundEnabled ? '🔊' : '🔇';
+    }
+
+    let pendingDialogAction = null;
+    function openDialog(title, msg, onConfirm) {
+      SoundFX.tap();
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = msg;
+      pendingDialogAction = onConfirm;
+      document.getElementById('modal-dialog').classList.remove('hidden');
+    }
+
+    function closeDialog() {
+      SoundFX.tap();
+      pendingDialogAction = null;
+      document.getElementById('modal-dialog').classList.add('hidden');
+    }
+
+    document.getElementById('dialog-confirm-btn').addEventListener('click', () => {
+      const fn = pendingDialogAction;
+      closeDialog();
+      if (typeof fn === 'function') fn();
+    });
+
+    // Boot Application
+    function detectIOSFileOrInAppView() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isFileProtocol = window.location.protocol === 'file:' || window.location.protocol === 'blob:';
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      const isSafariBrowser = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|OPiOS|EdgiOS/i.test(ua);
+
+      if (isIOS && !isStandalone && (isFileProtocol || !isSafariBrowser) && !appData.fileBannerDismissed) {
+        const banner = document.getElementById('ios-file-opener-banner');
+        if (banner) banner.classList.remove('hidden');
+      }
+    }
+
+    function dismissFileOpenerBanner() {
+      SoundFX.tap();
+      appData.fileBannerDismissed = true;
+      saveState();
+      const banner = document.getElementById('ios-file-opener-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      bindInstantNumpadEvents();
+      await loadState();
+      detectIOSFileOrInAppView();
+      initUI();
+    });
+  </script>
+</body>
+</html>
